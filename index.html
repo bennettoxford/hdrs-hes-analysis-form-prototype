@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092f3f">
+  <title>HES Tabulations application</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner"><a class="brand" href="#start" aria-label="HES Tabulations application home"><span class="brand-mark">H</span><span>HES Tabulations</span></a><span class="prototype-tag">Prototype</span></div>
+  </header>
+  <main id="start" class="page-shell">
+    <div class="intro">
+      <p class="eyebrow">Data Access Request Service</p>
+      <h1>HES summary analysis tabulations</h1>
+      <p>Use this form to describe your request. Your answers will be downloaded as a JSON file when you submit.</p>
+    </div>
+    <div class="progress-wrap" aria-label="Form progress">
+      <div class="progress-copy"><span id="step-count">Step 1 of 2</span><span id="step-title">Applicant details</span></div>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+    </div>
+    <form id="application-form" novalidate>
+      <section class="wizard-step active" data-step="0" aria-labelledby="applicant-heading">
+        <div class="section-heading"><span class="section-number">01</span><div><h2 id="applicant-heading">Applicant details</h2><p>Tell us who is making the request.</p></div></div>
+        <div class="card">
+          <div class="form-grid">
+            <label class="field full">Request title <span class="required">Required</span><input name="requestTitle" autocomplete="off" required></label>
+            <label class="field">Name of applicant organisation <span class="required">Required</span><input name="organisation" required></label>
+            <label class="field">Applicant name <span class="required">Required</span><input name="applicantName" autocomplete="name" required></label>
+            <label class="field">Email address <span class="required">Required</span><input type="email" name="email" autocomplete="email" required></label>
+            <label class="field">Contact number <input type="tel" name="telephone" autocomplete="tel"></label>
+          </div>
+          <p class="hint">Information Asset Owner(s) (IAO): NHS England to complete.</p>
+        </div>
+        <div class="section-heading spaced"><span class="section-number">02</span><div><h2>Purpose, methods and outputs</h2><p>Explain the purpose of your application and how you plan to use the results.</p></div></div>
+        <div class="card">
+          <label class="field">Purpose <span class="required">Required</span><textarea name="purpose" rows="5" required></textarea></label>
+          <details class="note"><summary>About the purpose statement</summary><p>This information may be published by NHS England. Describe the aims of the work and the expected outputs.</p></details>
+          <fieldset class="choice-set"><legend>Is any part of this application commercial? <span class="required">Required</span></legend><label class="choice"><input type="radio" name="commercial" value="yes" required><span>Yes</span></label><label class="choice"><input type="radio" name="commercial" value="no"><span>No</span></label></fieldset>
+          <div id="commercial-details" class="conditional" hidden><label class="field">Please explain the commercial purpose <span class="required">Required</span><textarea name="commercialExplanation" rows="3"></textarea></label></div>
+          <label class="field">Methods <span class="required">Required</span><textarea name="methods" rows="4" required></textarea><span class="hint">Describe the methods you will use to analyse the requested data.</span></label>
+          <label class="field">Outputs <span class="required">Required</span><textarea name="outputs" rows="4" required></textarea><span class="hint">Describe the outputs you expect to produce and who they are for.</span></label>
+        </div>
+        <div class="section-heading spaced"><span class="section-number">03</span><div><h2>Data required</h2><p>Select one or more data products. You will only see a form for the products selected.</p></div></div>
+        <fieldset class="card dataset-picker"><legend class="visually-hidden">Data products requested</legend>
+          <label class="dataset-option"><input type="checkbox" name="datasets" value="ae"><span><strong>HES Accident and Emergency (A&amp;E)</strong><small>Available from 2007–08</small></span><span class="checkmark" aria-hidden="true"></span></label>
+          <label class="dataset-option"><input type="checkbox" name="datasets" value="apc"><span><strong>HES Admitted Patient Care (APC)</strong><small>Includes Maternity and Adult Critical Care · Available from 1989–90</small></span><span class="checkmark" aria-hidden="true"></span></label>
+          <label class="dataset-option"><input type="checkbox" name="datasets" value="op"><span><strong>HES Outpatient (OP)</strong><small>Available from 2003–04</small></span><span class="checkmark" aria-hidden="true"></span></label>
+        </fieldset>
+        <div class="disclosure-footnote">Tabulations contain non-sensitive, anonymised data. Small numbers are suppressed in line with the disclosure control methodology and HES Analysis Guide.</div>
+      </section>
+      <div id="dataset-steps"></div>
+      <div class="form-error" id="form-error" role="alert" hidden></div>
+      <nav class="wizard-controls" aria-label="Form navigation"><button type="button" class="button secondary" id="back-button" hidden>Back</button><span class="nav-spacer"></span><button type="button" class="button primary" id="next-button">Continue</button><button type="submit" class="button primary" id="submit-button" hidden>Download application JSON</button></nav>
+    </form>
+    <section id="success-panel" class="success-panel" hidden tabindex="-1"><span class="success-icon" aria-hidden="true">✓</span><div><h2>Your application file is ready</h2><p>A JSON copy of the information you entered has been downloaded.</p><button type="button" class="button secondary" id="edit-button">Review or edit answers</button></div></section>
+    <footer>HES Tabulations application form · Demonstration prototype</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

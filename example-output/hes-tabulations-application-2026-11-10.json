@@ -1,0 +1,51 @@
+{
+  "formName": "HES Summary Analysis Tabulations",
+  "prototype": true,
+  "submittedAt": "2026-11-10T22:19:25.649Z",
+  "applicant": {
+    "requestTitle": "foobar",
+    "organisation": "aperture science",
+    "applicantName": "bob smith",
+    "email": "foo@example.com",
+    "telephone": "",
+    "purpose": "world domination",
+    "commercial": "no",
+    "commercialExplanation": "",
+    "methods": "totally-non-evil ones",
+    "outputs": "a nice spreadsheet for my mum",
+    "datasets": [
+      "apc"
+    ]
+  },
+  "datasets": {
+    "apc": {
+      "name": "Admitted Patient Care",
+      "apcYears": [
+        "Most recent year available (provisional)"
+      ],
+      "apcFields": [
+        "Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+)",
+        "Method of admission (ADMIMETH)",
+        "Primary diagnosis – 4 character (DIAG_4_01)"
+      ],
+      "apcMeasures": [
+        "Count of Finished Discharge Episodes (FDEs)"
+      ],
+      "apcRemoveStandardRules": [
+        "yes"
+      ],
+      "filters": [
+        {
+          "field": "Primary diagnosis – 4 character (DIAG_4_01)",
+          "condition": "oneOf",
+          "value": "J14, J15, J16, J17"
+        },
+        {
+          "field": "Method of admission (ADMIMETH)",
+          "condition": "oneOf",
+          "value": "11,12,15"
+        }
+      ]
+    }
+  }
+}
