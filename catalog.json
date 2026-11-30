@@ -1,73 +1,507 @@
 {
-  "ae": {
-    "title": "Accident and Emergency", "short": "A&E", "since": "2007-08",
-    "guidance": "A bespoke tabulation groups selected characteristics together with numerical measures. Each request covers one output format. Detailed combinations can create large tables.",
-    "groups": {
-      "Patient": [{"field":"Age on arrival (ARRIVALAGE)","groupings":["Quinary start age (5 year bands)","Standard start age (0-4, 5-14, 15-44, 45-64, 65-74, 75-84, 85+]"]}, "Ethnic origin (ETHNOS)", "Sex of patient (SEX)"],
-      "Attendance and timing": ["Arrival mode (AEARRIVALMODE)", "Attendance category (AEATTENDCAT)", "Attendance disposal (AEATTENDDISP)", "Patient group (AEPATGROUP)", {"field":"Arrival date (ARRIVALDATE)","groupings":["Fiscal quarter of arrival","Fiscal month of arrival","Day of the week"]}, "Arrival time (ARRIVALTIME)", "Initial assessment time (INITTIME)", "Time seen for treatment (TRETTIME)", "Conclusion time (CONCLTIME)", "Departure time (DEPTIME)", "Duration to assessment (INITDUR)", "Duration to treatment (TRETDUR)", "Duration to conclusion (CONCLDUR)", "Duration to departure (DEPDUR)", "Source of referral (AEREFSOURCE)"],
-      "Clinical data": ["Primary A&E diagnosis - 2 character (DIAG2_N)", "Diagnosis schema (DIAGSCHEME)", "First A&E investigation - 2 character (INVEST_N)", "First A&E treatment - 2 character (TREAT2_N)"],
-      "Residence": ["2001 Census Output Area (OACODE6)", "County of residence (RESCTY)", "Current PCT of residence (RESPCT06)", "Region of residence (RESRO)", "Current Strategic HA of residence (RESTHA06)", "LA district of residence (RESLADST)"],
-      "Treatment": ["Government Office region of treatment (GORTREAT)", "Health authority of treatment (HATREAT)", "PCT of treatment (PCTTREAT)", "Region of treatment (ROTREAT)", "Strategic HA of treatment (STHATRET)"],
-      "Organisation": ["Provider code - 3 character (PROCODE3)", "Provider code - 5 character (PROCODE5)", "Provider code treatment (PROCODET)", "Provider care trust of responsibility (PCTCODE06)", "PCT of GP practice (GPPRPCT)", "Provider type (PROTYPE)", "Strategic HA of GP practice (GPPRSTHA)"],
-      "Socio-economic": ["Lower Super Output Area - historic (LSOA01)", "Lower Super Output Area - current (LSOA11)", "Middle Super Output Area - historic (MSOA01)", "Middle Super Output Area - current (MSOA11)", "Rural / urban indicator (RURURB_IND)", "IMD Crime (IMD04C)", "IMD Education, Skills and Training (IMD04ED)", "IMD Health and Disability (IMD04HD)", "IMD Barriers to Housing and Service (IMD04HS)", "IMD Income (IMD04I)", "IMD Income Affecting Older People (IMD04IA)", "IMD Income Affecting Children (IMD04IC)", "IMD Living Environment (IMD04LE)", "IMD Overall Rank (IMD04RK)", "IMD Decile Group (IMD04_DECILE)"],
-      "Healthcare Resource Group": ["Trust derived HRG value (HRGNHS)"],
-      "Practitioner data": ["Pseudonymised practice code (PGPPRAC)", "Pseudonymised registered GP code (PREGGMP)"]
-    },
-    "measures": ["Total attendances"]
-  },
-  "apc": {
-    "title": "Admitted Patient Care", "short": "APC", "since": "1989-90",
-    "guidance": "This product includes Maternity and Adult Critical Care. HES is episode based: an episode is care under one consultant; a spell is the period between admission and discharge. A person may have multiple spells in a year.",
-    "groups": {
-      "Patient": [{"field":"Age at start of episode (STARTAGE)","groupings":["Quinary start age (5 year bands)","Standard start age (0-4, 5-14, 15-44, 45-64, 65-74, 75-84, 85+]"]}, "Ethnic origin (ETHNOS)", "Sex of patient (SEX)"],
-      "Admission and discharge": [
-        {"field":"Method of admission (ADMIMETH)","groupings":["Standard breakdown (elective, emergency, other)"]},
-        {"field":"Method of discharge (DISMETH)","groupings":["Standard breakdown (live, dead)"]},
-        {"field":"Date of admission (ADMIDATE)","groupings":["Month of admission","Quarter of admission"]},
-        {"field":"Date of discharge (DISDATE)","groupings":["Month of discharge","Quarter of discharge"]}
+   "ae" : {
+      "groups" : {
+         "Attendance and timing" : [
+            "Arrival mode (AEARRIVALMODE)",
+            "Attendance category (AEATTENDCAT)",
+            "Attendance disposal (AEATTENDDISP)",
+            "Patient group (AEPATGROUP)",
+            {
+               "field" : "Arrival date (ARRIVALDATE)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(ARRIVALDATE.month.is_in([4,5,6])).then(\"Q1\"), when(ARRIVALDATE.month.is_in([7,8,9])).then(\"Q2\"), when(ARRIVALDATE.month.is_in([10,11,12])).then(\"Q3\"), when(ARRIVALDATE.month.is_in([1,2,3])).then(\"Q4\"), otherwise=\"unknown\")",
+                     "label" : "Fiscal quarter of arrival"
+                  },
+                  {
+                     "definition" : "case(when(ARRIVALDATE.month == 1).then(\"10\"), when(ARRIVALDATE.month == 2).then(\"11\"), when(ARRIVALDATE.month == 3).then(\"12\"), when(ARRIVALDATE.month == 4).then(\"1\"), when(ARRIVALDATE.month == 5).then(\"2\"), when(ARRIVALDATE.month == 6).then(\"3\"), when(ARRIVALDATE.month == 7).then(\"4\"), when(ARRIVALDATE.month == 8).then(\"5\"), when(ARRIVALDATE.month == 9).then(\"6\"), when(ARRIVALDATE.month == 10).then(\"7\"), when(ARRIVALDATE.month == 11).then(\"8\"), when(ARRIVALDATE.month == 12).then(\"9\"), otherwise=\"unknown\")",
+                     "label" : "Fiscal month of arrival"
+                  },
+                  {
+                     "definition" : "case(when(((ARRIVALDATE - \"1900-01-01\").days - ((ARRIVALDATE - \"1900-01-01\").days // 7) * 7) == 0).then(\"Monday\"), when(((ARRIVALDATE - \"1900-01-01\").days - ((ARRIVALDATE - \"1900-01-01\").days // 7) * 7) == 1).then(\"Tuesday\"), when(((ARRIVALDATE - \"1900-01-01\").days - ((ARRIVALDATE - \"1900-01-01\").days // 7) * 7) == 2).then(\"Wednesday\"), when(((ARRIVALDATE - \"1900-01-01\").days - ((ARRIVALDATE - \"1900-01-01\").days // 7) * 7) == 3).then(\"Thursday\"), when(((ARRIVALDATE - \"1900-01-01\").days - ((ARRIVALDATE - \"1900-01-01\").days // 7) * 7) == 4).then(\"Friday\"), when(((ARRIVALDATE - \"1900-01-01\").days - ((ARRIVALDATE - \"1900-01-01\").days // 7) * 7) == 5).then(\"Saturday\"), when(((ARRIVALDATE - \"1900-01-01\").days - ((ARRIVALDATE - \"1900-01-01\").days // 7) * 7) == 6).then(\"Sunday\"), otherwise=\"unknown\")",
+                     "label" : "Day of the week"
+                  }
+               ]
+            },
+            "Arrival time (ARRIVALTIME)",
+            "Initial assessment time (INITTIME)",
+            "Time seen for treatment (TRETTIME)",
+            "Conclusion time (CONCLTIME)",
+            "Departure time (DEPTIME)",
+            "Duration to assessment (INITDUR)",
+            "Duration to treatment (TRETDUR)",
+            "Duration to conclusion (CONCLDUR)",
+            "Duration to departure (DEPDUR)",
+            "Source of referral (AEREFSOURCE)"
+         ],
+         "Clinical data" : [
+            "Primary A&E diagnosis - 2 character (DIAG2_N)",
+            "Diagnosis schema (DIAGSCHEME)",
+            "First A&E investigation - 2 character (INVEST_N)",
+            "First A&E treatment - 2 character (TREAT2_N)"
+         ],
+         "Healthcare Resource Group" : [
+            "Trust derived HRG value (HRGNHS)"
+         ],
+         "Organisation" : [
+            "Provider code - 3 character (PROCODE3)",
+            "Provider code - 5 character (PROCODE5)",
+            "Provider code treatment (PROCODET)",
+            "Provider care trust of responsibility (PCTCODE06)",
+            "PCT of GP practice (GPPRPCT)",
+            "Provider type (PROTYPE)",
+            "Strategic HA of GP practice (GPPRSTHA)"
+         ],
+         "Patient" : [
+            {
+               "field" : "Age on arrival (ARRIVALAGE)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(ARRIVALAGE < 5).then(\"0-4\"), when(ARRIVALAGE < 10).then(\"5-9\"), when(ARRIVALAGE < 15).then(\"10-14\"), when(ARRIVALAGE < 20).then(\"15-19\"), when(ARRIVALAGE < 25).then(\"20-24\"), when(ARRIVALAGE < 30).then(\"25-29\"), when(ARRIVALAGE < 35).then(\"30-34\"), when(ARRIVALAGE < 40).then(\"35-39\"), when(ARRIVALAGE < 45).then(\"40-44\"), when(ARRIVALAGE < 50).then(\"45-49\"), when(ARRIVALAGE < 55).then(\"50-54\"), when(ARRIVALAGE < 60).then(\"55-59\"), when(ARRIVALAGE < 65).then(\"60-64\"), when(ARRIVALAGE < 70).then(\"65-69\"), when(ARRIVALAGE < 75).then(\"70-74\"), when(ARRIVALAGE < 80).then(\"75-79\"), when(ARRIVALAGE < 85).then(\"80-84\"), when(ARRIVALAGE <= 120).then(\"85+\"), otherwise=\"unknown\")",
+                     "label" : "Quinary start age (5 year bands)"
+                  },
+                  {
+                     "definition" : "case(when(ARRIVALAGE < 5).then(\"0-4\"), when(ARRIVALAGE < 15).then(\"5-14\"), when(ARRIVALAGE < 45).then(\"15-44\"), when(ARRIVALAGE < 65).then(\"45-64\"), when(ARRIVALAGE < 75).then(\"65-74\"), when(ARRIVALAGE < 85).then(\"75-84\"), when(ARRIVALAGE <= 120).then(\"85+\"), otherwise=\"unknown\")",
+                     "label" : "Standard start age (0-4, 5-14, 15-44, 45-64, 65-74, 75-84, 85+]"
+                  }
+               ]
+            },
+            "Ethnic origin (ETHNOS)",
+            "Sex of patient (SEX)"
+         ],
+         "Practitioner data" : [
+            "Pseudonymised practice code (PGPPRAC)",
+            "Pseudonymised registered GP code (PREGGMP)"
+         ],
+         "Residence" : [
+            "2001 Census Output Area (OACODE6)",
+            "County of residence (RESCTY)",
+            "Current PCT of residence (RESPCT06)",
+            "Region of residence (RESRO)",
+            "Current Strategic HA of residence (RESTHA06)",
+            "LA district of residence (RESLADST)"
+         ],
+         "Socio-economic" : [
+            "Lower Super Output Area - historic (LSOA01)",
+            "Lower Super Output Area - current (LSOA11)",
+            "Middle Super Output Area - historic (MSOA01)",
+            "Middle Super Output Area - current (MSOA11)",
+            "Rural / urban indicator (RURURB_IND)",
+            "IMD Crime (IMD04C)",
+            "IMD Education, Skills and Training (IMD04ED)",
+            "IMD Health and Disability (IMD04HD)",
+            "IMD Barriers to Housing and Service (IMD04HS)",
+            "IMD Income (IMD04I)",
+            "IMD Income Affecting Older People (IMD04IA)",
+            "IMD Income Affecting Children (IMD04IC)",
+            "IMD Living Environment (IMD04LE)",
+            "IMD Overall Rank (IMD04RK)",
+            "IMD Decile Group (IMD04_DECILE)"
+         ],
+         "Treatment" : [
+            "Government Office region of treatment (GORTREAT)",
+            "Health authority of treatment (HATREAT)",
+            "PCT of treatment (PCTTREAT)",
+            "Region of treatment (ROTREAT)",
+            "Strategic HA of treatment (STHATRET)"
+         ]
+      },
+      "guidance" : "A bespoke tabulation groups selected characteristics together with numerical measures. Each request covers one output format. Detailed combinations can create large tables.",
+      "measures" : [
+         "Total attendances"
       ],
-      "Clinical data": [
-        "Main specialty (MAINSPEF)", "Treatment specialty (TRETSPEF)", "Patient classification (CLASSPAT)",
-        {"field":"Diagnosis (primary)","groupings":["Primary diagnosis - 3 character (DIAG_3_01)","Primary diagnosis - 4 character (DIAG_4_01)"]},
-        {"field":"External cause code","groupings":["External cause code - 3 characters (CAUSE3)","External cause code - 4 characters (CAUSE4)"]},
-        {"field":"Diagnosis (all)","groupings":["All diagnoses - 3 character (DIAG_3_NN)","All diagnoses - 4 character (DIAG_4_NN)"]},
-        {"field":"Procedure and intervention (main)","groupings":["Main operation - 3 character (OPERTN_3_01)","Main operation - 4 character (OPERTN_4_01)"]},
-        {"field":"Procedure and intervention (all)","groupings":["All operations - 3 character (OPERTN_3_NN)","All operations - 4 character (OPERTN_4_NN)"]}
+      "short" : "A&E",
+      "since" : "2007-08",
+      "title" : "Accident and Emergency"
+   },
+   "apc" : {
+      "groups" : {
+         "Admission and discharge" : [
+            {
+               "field" : "Method of admission (ADMIMETH)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(ADMIMETH.is_in([\"11\",\"12\",\"13\"])).then(\"elective\"), when(ADMIMETH.is_in([\"21\",\"22\",\"23\",\"24\",\"25\",\"28\",\"2A\",\"2B\",\"2C\",\"2D\"])).then(\"emergency\"), when(ADMIMETH.is_in([\"31\",\"32\",\"81\",\"82\",\"83\"])).then(\"other\"), otherwise=\"unknown\")",
+                     "label" : "Standard breakdown (elective, emergency, other)"
+                  }
+               ]
+            },
+            {
+               "field" : "Method of discharge (DISMETH)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(DISMETH.is_in([\"4\",\"5\"])).then(\"dead\"), when(DISMETH.is_in([\"1\",\"2\",\"3\",\"6\",\"7\"])).then(\"live\"), otherwise=\"unknown\")",
+                     "label" : "Standard breakdown (live, dead)"
+                  }
+               ]
+            },
+            {
+               "field" : "Date of admission (ADMIDATE)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(ADMIDATE.month == 1).then(\"January\"), when(ADMIDATE.month == 2).then(\"February\"), when(ADMIDATE.month == 3).then(\"March\"), when(ADMIDATE.month == 4).then(\"April\"), when(ADMIDATE.month == 5).then(\"May\"), when(ADMIDATE.month == 6).then(\"June\"), when(ADMIDATE.month == 7).then(\"July\"), when(ADMIDATE.month == 8).then(\"August\"), when(ADMIDATE.month == 9).then(\"September\"), when(ADMIDATE.month == 10).then(\"October\"), when(ADMIDATE.month == 11).then(\"November\"), when(ADMIDATE.month == 12).then(\"December\"), otherwise=\"unknown\")",
+                     "label" : "Month of admission"
+                  },
+                  {
+                     "definition" : "case(when(ADMIDATE.month.is_in([1,2,3])).then(\"Q1\"), when(ADMIDATE.month.is_in([4,5,6])).then(\"Q2\"), when(ADMIDATE.month.is_in([7,8,9])).then(\"Q3\"), when(ADMIDATE.month.is_in([10,11,12])).then(\"Q4\"), otherwise=\"unknown\")",
+                     "label" : "Quarter of admission"
+                  }
+               ]
+            },
+            {
+               "field" : "Date of discharge (DISDATE)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(DISDATE.month == 1).then(\"January\"), when(DISDATE.month == 2).then(\"February\"), when(DISDATE.month == 3).then(\"March\"), when(DISDATE.month == 4).then(\"April\"), when(DISDATE.month == 5).then(\"May\"), when(DISDATE.month == 6).then(\"June\"), when(DISDATE.month == 7).then(\"July\"), when(DISDATE.month == 8).then(\"August\"), when(DISDATE.month == 9).then(\"September\"), when(DISDATE.month == 10).then(\"October\"), when(DISDATE.month == 11).then(\"November\"), when(DISDATE.month == 12).then(\"December\"), otherwise=\"unknown\")",
+                     "label" : "Month of discharge"
+                  },
+                  {
+                     "definition" : "case(when(DISDATE.month.is_in([1,2,3])).then(\"Q1\"), when(DISDATE.month.is_in([4,5,6])).then(\"Q2\"), when(DISDATE.month.is_in([7,8,9])).then(\"Q3\"), when(DISDATE.month.is_in([10,11,12])).then(\"Q4\"), otherwise=\"unknown\")",
+                     "label" : "Quarter of discharge"
+                  }
+               ]
+            }
+         ],
+         "Clinical data" : [
+            "Main specialty (MAINSPEF)",
+            "Treatment specialty (TRETSPEF)",
+            "Patient classification (CLASSPAT)",
+            {
+               "field" : "Diagnosis (primary)",
+               "groupings" : [
+                  {
+                     "definition" : "DIAG_3_01",
+                     "label" : "Primary diagnosis - 3 character (DIAG_3_01)"
+                  },
+                  {
+                     "definition" : "DIAG_4_01",
+                     "label" : "Primary diagnosis - 4 character (DIAG_4_01)"
+                  }
+               ]
+            },
+            {
+               "field" : "External cause code",
+               "groupings" : [
+                  {
+                     "definition" : "CAUSE3",
+                     "label" : "External cause code - 3 characters (CAUSE3)"
+                  },
+                  {
+                     "definition" : "CAUSE4",
+                     "label" : "External cause code - 4 characters (CAUSE4)"
+                  }
+               ]
+            },
+            {
+               "field" : "Diagnosis (all)",
+               "groupings" : [
+                  {
+                     "definition" : "DIAG_3_NN",
+                     "label" : "All diagnoses - 3 character (DIAG_3_NN)"
+                  },
+                  {
+                     "definition" : "DIAG_4_NN",
+                     "label" : "All diagnoses - 4 character (DIAG_4_NN)"
+                  }
+               ]
+            },
+            {
+               "field" : "Procedure and intervention (main)",
+               "groupings" : [
+                  {
+                     "definition" : "OPERTN_3_01",
+                     "label" : "Main operation - 3 character (OPERTN_3_01)"
+                  },
+                  {
+                     "definition" : "OPERTN_4_01",
+                     "label" : "Main operation - 4 character (OPERTN_4_01)"
+                  }
+               ]
+            },
+            {
+               "field" : "Procedure and intervention (all)",
+               "groupings" : [
+                  {
+                     "definition" : "OPERTN_3_NN",
+                     "label" : "All operations - 3 character (OPERTN_3_NN)"
+                  },
+                  {
+                     "definition" : "OPERTN_4_NN",
+                     "label" : "All operations - 4 character (OPERTN_4_NN)"
+                  }
+               ]
+            }
+         ],
+         "Durations" : [
+            "Episode length (EPIDUR)",
+            "Spell length (SPELLDUR) - discharge episodes",
+            "Time waited - admission episodes"
+         ],
+         "Geographical" : [
+            "Health authority of residence (RESHA)",
+            "Health authority of treatment (HATREAT)",
+            "PCT of residence - historic (RESPCT02)",
+            "PCT of residence - current (RESPCT06)",
+            "PCT area of treatment (PCTTREAT)",
+            "Strategic HA of residence - historic (RESTHA02)",
+            "Strategic HA of residence - current (RESTHA06)",
+            "Strategic HA area of treatment (STHATRET)"
+         ],
+         "Healthcare Resource Groups" : [
+            "Latest available HRG code"
+         ],
+         "Maternity" : [
+            "Labour / delivery onset method (DELONSET)",
+            "Gestation length (GESTAT1)",
+            "Birth weight (BIRWEIT1)",
+            "Antenatal days of stay (ANETDUR)",
+            "Postnatal stay in days (POSTDUR)",
+            "Anaesthetic during labour / delivery (DELPREN)"
+         ],
+         "Organisation" : [
+            "Provider care trust of responsibility - historic (PCTCODE02)",
+            "Provider care trust of responsibility - current (PCTCODE06)",
+            "Provider code - 3 character (PROCODE3)",
+            "Provider code - 5 character (PROCODE5)",
+            "Site code (SITRET)"
+         ],
+         "Patient" : [
+            {
+               "field" : "Age at start of episode (STARTAGE)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(STARTAGE < 5).then(\"0-4\"), when(STARTAGE < 10).then(\"5-9\"), when(STARTAGE < 15).then(\"10-14\"), when(STARTAGE < 20).then(\"15-19\"), when(STARTAGE < 25).then(\"20-24\"), when(STARTAGE < 30).then(\"25-29\"), when(STARTAGE < 35).then(\"30-34\"), when(STARTAGE < 40).then(\"35-39\"), when(STARTAGE < 45).then(\"40-44\"), when(STARTAGE < 50).then(\"45-49\"), when(STARTAGE < 55).then(\"50-54\"), when(STARTAGE < 60).then(\"55-59\"), when(STARTAGE < 65).then(\"60-64\"), when(STARTAGE < 70).then(\"65-69\"), when(STARTAGE < 75).then(\"70-74\"), when(STARTAGE < 80).then(\"75-79\"), when(STARTAGE < 85).then(\"80-84\"), when(STARTAGE <= 120).then(\"85+\"), otherwise=\"unknown\")",
+                     "label" : "Quinary start age (5 year bands)"
+                  },
+                  {
+                     "definition" : "case(when(STARTAGE < 5).then(\"0-4\"), when(STARTAGE < 15).then(\"5-14\"), when(STARTAGE < 45).then(\"15-44\"), when(STARTAGE < 65).then(\"45-64\"), when(STARTAGE < 75).then(\"65-74\"), when(STARTAGE < 85).then(\"75-84\"), when(STARTAGE <= 120).then(\"85+\"), otherwise=\"unknown\")",
+                     "label" : "Standard start age (0-4, 5-14, 15-44, 45-64, 65-74, 75-84, 85+]"
+                  }
+               ]
+            },
+            "Ethnic origin (ETHNOS)",
+            "Sex of patient (SEX)"
+         ],
+         "Socio-economic" : [
+            "Lower Super Output Area - historic (LSOA01)",
+            "Lower Super Output Area - current (LSOA11)",
+            "Middle Super Output Area - historic (MSOA01)",
+            "Middle Super Output Area - current (MSOA11)",
+            "Rural / urban indicator (RURURB_IND)",
+            "IMD Crime (IMD04C)",
+            "IMD Education, Skills and Training (IMD04ED)",
+            "IMD Health and Disability (IMD04HD)",
+            "IMD Barriers to Housing and Service (IMD04HS)",
+            "IMD Income (IMD04I)",
+            "IMD Income Affecting Older People (IMD04IA)",
+            "IMD Income Affecting Children (IMD04IC)",
+            "IMD Living Environment (IMD04LE)",
+            "IMD Overall Rank (IMD04RK)",
+            "IMD Decile Group (IMD04_DECILE)"
+         ]
+      },
+      "guidance" : "This product includes Maternity and Adult Critical Care. HES is episode based: an episode is care under one consultant; a spell is the period between admission and discharge. A person may have multiple spells in a year.",
+      "measures" : [
+         "Count of Finished Consultant Episodes (FCEs)",
+         "Sum of episode duration (EPIDUR)",
+         "Mean of episode duration (EPIDUR)",
+         "Episode duration denominator (EPIDUR)",
+         "Count of Finished Admission Episodes (FAEs)",
+         "Sum of time waited (waiting list and booked cases)",
+         "Mean time waited (waiting list and booked cases)",
+         "Median time waited (waiting list and booked cases)",
+         "Time waited denominator (waiting list and booked cases)",
+         "Count of Finished Discharge Episodes (FDEs)",
+         "Sum of spell duration (SPELLDUR)",
+         "Mean spell duration (SPELLDUR)",
+         "Median spell duration (SPELLDUR)",
+         "Spell duration denominator (SPELLDUR)"
       ],
-      "Healthcare Resource Groups": ["Latest available HRG code"],
-      "Geographical": ["Health authority of residence (RESHA)", "Health authority of treatment (HATREAT)", "PCT of residence - historic (RESPCT02)", "PCT of residence - current (RESPCT06)", "PCT area of treatment (PCTTREAT)", "Strategic HA of residence - historic (RESTHA02)", "Strategic HA of residence - current (RESTHA06)", "Strategic HA area of treatment (STHATRET)"],
-      "Organisation": ["Provider care trust of responsibility - historic (PCTCODE02)", "Provider care trust of responsibility - current (PCTCODE06)", "Provider code - 3 character (PROCODE3)", "Provider code - 5 character (PROCODE5)", "Site code (SITRET)"],
-      "Socio-economic": ["Lower Super Output Area - historic (LSOA01)", "Lower Super Output Area - current (LSOA11)", "Middle Super Output Area - historic (MSOA01)", "Middle Super Output Area - current (MSOA11)", "Rural / urban indicator (RURURB_IND)", "IMD Crime (IMD04C)", "IMD Education, Skills and Training (IMD04ED)", "IMD Health and Disability (IMD04HD)", "IMD Barriers to Housing and Service (IMD04HS)", "IMD Income (IMD04I)", "IMD Income Affecting Older People (IMD04IA)", "IMD Income Affecting Children (IMD04IC)", "IMD Living Environment (IMD04LE)", "IMD Overall Rank (IMD04RK)", "IMD Decile Group (IMD04_DECILE)"],
-      "Durations": ["Episode length (EPIDUR)", "Spell length (SPELLDUR) - discharge episodes", "Time waited - admission episodes"],
-      "Maternity": ["Labour / delivery onset method (DELONSET)", "Gestation length (GESTAT1)", "Birth weight (BIRWEIT1)", "Antenatal days of stay (ANETDUR)", "Postnatal stay in days (POSTDUR)", "Anaesthetic during labour / delivery (DELPREN)"]
-    },
-    "measures": ["Count of Finished Consultant Episodes (FCEs)", "Sum of episode duration (EPIDUR)", "Mean of episode duration (EPIDUR)", "Episode duration denominator (EPIDUR)", "Count of Finished Admission Episodes (FAEs)", "Sum of time waited (waiting list and booked cases)", "Mean time waited (waiting list and booked cases)", "Median time waited (waiting list and booked cases)", "Time waited denominator (waiting list and booked cases)", "Count of Finished Discharge Episodes (FDEs)", "Sum of spell duration (SPELLDUR)", "Mean spell duration (SPELLDUR)", "Median spell duration (SPELLDUR)", "Spell duration denominator (SPELLDUR)"]
-  },
-  "op": {
-    "title": "Outpatient", "short": "OP", "since": "2003-04",
-    "guidance": "A bespoke tabulation groups selected characteristics together with numerical measures. Each request covers one output format. Detailed combinations can create large tables.",
-    "groups": {
-      "Patient": [{"field":"Age at start of episode (STARTAGE)","groupings":["Quinary start age (5 year bands)","Standard start age (0-4, 5-14, 15-44, 45-64, 65-74, 75-84, 85+]"]}, "Ethnic origin (ETHNOS)", "Sex of patient (SEX)"],
-      "Attendance and timing": [
-        {"field":"Attendance type (ATENTYPE)","groupings":["Full attendance type breakdown","Standard attendance breakdown (attended, did not attend, hospital cancellation, patient cancellation)"]},
-        {"field":"Attended (ATTENDED)","groupings":["Standard breakdown (live, dead)"]},
-        {"field":"Outcome of attendance (OUTCOME)","groupings":["Standard breakdown (live, dead)"]},
-        {"field":"Appointment date (APPTDATE)","groupings":["Month of appointment","Quarter of appointment"]},
-        {"field":"Date of last Did Not Attend or Patient Cancellation (DNADATE)","groupings":["Month of last did not attend","Quarter of last did not attend"]}
+      "short" : "APC",
+      "since" : "1989-90",
+      "title" : "Admitted Patient Care"
+   },
+   "op" : {
+      "groups" : {
+         "Attendance and timing" : [
+            {
+               "field" : "Attendance type (ATENTYPE)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(ATENTYPE.is_in([\"1\",\"21\"])).then(\"attended first\"), when(ATENTYPE.is_in([\"2\",\"22\"])).then(\"attended subsequent\"), when(ATENTYPE == \"3\").then(\"attended, appointment type unknown\"), when(ATENTYPE.is_in([\"4\",\"24\"])).then(\"did not attend first\"), when(ATENTYPE.is_in([\"5\",\"25\"])).then(\"did not attend subsequent\"), when(ATENTYPE == \"6\").then(\"did not attend, appointment type unknown\"), when(ATENTYPE.is_in([\"7\",\"27\"])).then(\"patient cancelled first\"), when(ATENTYPE.is_in([\"8\",\"28\"])).then(\"patient cancelled subsequent\"), when(ATENTYPE == \"9\").then(\"patient cancelled, appointment type unknown\"), when(ATENTYPE.is_in([\"10\",\"30\"])).then(\"hospital cancelled first\"), when(ATENTYPE.is_in([\"11\",\"31\"])).then(\"hospital cancelled subsequent\"), when(ATENTYPE == \"12\").then(\"hospital cancelled, appointment type unknown\"), when(ATENTYPE == \"13\").then(\"not known\"), otherwise=\"unknown\")",
+                     "label" : "Full attendance type breakdown"
+                  },
+                  {
+                     "definition" : "case(when(ATENTYPE.is_in([\"1\",\"2\",\"3\",\"21\",\"22\"])).then(\"attended\"), when(ATENTYPE.is_in([\"4\",\"5\",\"6\",\"24\",\"25\"])).then(\"did not attend\"), when(ATENTYPE.is_in([\"7\",\"8\",\"9\",\"27\",\"28\"])).then(\"patient cancellation\"), when(ATENTYPE.is_in([\"10\",\"11\",\"12\",\"30\",\"31\"])).then(\"hospital cancellation\"), otherwise=\"unknown\")",
+                     "label" : "Standard attendance breakdown (attended, did not attend, hospital cancellation, patient cancellation)"
+                  }
+               ]
+            },
+            {
+               "field" : "Attended (ATTENDED)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(OUTCOME == \"11\").then(\"dead\"), when(OUTCOME.is_in([\"1\",\"2\",\"3\"])).then(\"live\"), otherwise=\"unknown\")",
+                     "label" : "Standard breakdown (live, dead)"
+                  }
+               ]
+            },
+            {
+               "field" : "Outcome of attendance (OUTCOME)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(OUTCOME == \"11\").then(\"dead\"), when(OUTCOME.is_in([\"1\",\"2\",\"3\"])).then(\"live\"), otherwise=\"unknown\")",
+                     "label" : "Standard breakdown (live, dead)"
+                  }
+               ]
+            },
+            {
+               "field" : "Appointment date (APPTDATE)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(APPTDATE.month == 1).then(\"January\"), when(APPTDATE.month == 2).then(\"February\"), when(APPTDATE.month == 3).then(\"March\"), when(APPTDATE.month == 4).then(\"April\"), when(APPTDATE.month == 5).then(\"May\"), when(APPTDATE.month == 6).then(\"June\"), when(APPTDATE.month == 7).then(\"July\"), when(APPTDATE.month == 8).then(\"August\"), when(APPTDATE.month == 9).then(\"September\"), when(APPTDATE.month == 10).then(\"October\"), when(APPTDATE.month == 11).then(\"November\"), when(APPTDATE.month == 12).then(\"December\"), otherwise=\"unknown\")",
+                     "label" : "Month of appointment"
+                  },
+                  {
+                     "definition" : "case(when(APPTDATE.month.is_in([1,2,3])).then(\"Q1\"), when(APPTDATE.month.is_in([4,5,6])).then(\"Q2\"), when(APPTDATE.month.is_in([7,8,9])).then(\"Q3\"), when(APPTDATE.month.is_in([10,11,12])).then(\"Q4\"), otherwise=\"unknown\")",
+                     "label" : "Quarter of appointment"
+                  }
+               ]
+            },
+            {
+               "field" : "Date of last Did Not Attend or Patient Cancellation (DNADATE)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(DNADATE.month == 1).then(\"January\"), when(DNADATE.month == 2).then(\"February\"), when(DNADATE.month == 3).then(\"March\"), when(DNADATE.month == 4).then(\"April\"), when(DNADATE.month == 5).then(\"May\"), when(DNADATE.month == 6).then(\"June\"), when(DNADATE.month == 7).then(\"July\"), when(DNADATE.month == 8).then(\"August\"), when(DNADATE.month == 9).then(\"September\"), when(DNADATE.month == 10).then(\"October\"), when(DNADATE.month == 11).then(\"November\"), when(DNADATE.month == 12).then(\"December\"), otherwise=\"unknown\")",
+                     "label" : "Month of last did not attend"
+                  },
+                  {
+                     "definition" : "case(when(DNADATE.month.is_in([1,2,3])).then(\"Q1\"), when(DNADATE.month.is_in([4,5,6])).then(\"Q2\"), when(DNADATE.month.is_in([7,8,9])).then(\"Q3\"), when(DNADATE.month.is_in([10,11,12])).then(\"Q4\"), otherwise=\"unknown\")",
+                     "label" : "Quarter of last did not attend"
+                  }
+               ]
+            }
+         ],
+         "Clinical data" : [
+            "Main specialty (MAINSPEF)",
+            "Treatment specialty (TRETSPEF)",
+            "Patient classification (CLASSPAT)",
+            {
+               "field" : "Diagnosis (primary)",
+               "groupings" : [
+                  {
+                     "definition" : "DIAG_3_01",
+                     "label" : "Primary diagnosis - 3 character (DIAG_3_01)"
+                  },
+                  {
+                     "definition" : "DIAG_4_01",
+                     "label" : "Primary diagnosis - 4 character (DIAG_4_01)"
+                  }
+               ]
+            },
+            {
+               "field" : "Diagnosis (all)",
+               "groupings" : [
+                  {
+                     "definition" : "DIAG_3_NN",
+                     "label" : "All diagnoses - 3 character (DIAG_3_NN)"
+                  },
+                  {
+                     "definition" : "DIAG_4_NN",
+                     "label" : "All diagnoses - 4 character (DIAG_4_NN)"
+                  }
+               ]
+            },
+            {
+               "field" : "Procedure and intervention (main)",
+               "groupings" : [
+                  {
+                     "definition" : "OPERTN_3_01",
+                     "label" : "Main operation - 3 character (OPERTN_3_01)"
+                  }
+               ]
+            },
+            {
+               "field" : "Procedure and intervention (all)",
+               "groupings" : [
+                  {
+                     "definition" : "OPERTN_3_NN",
+                     "label" : "All operations - 3 character (OPERTN_3_NN)"
+                  }
+               ]
+            }
+         ],
+         "Durations" : [
+            "Time waited (first attendances only)"
+         ],
+         "Geographical" : [
+            "Health authority of residence (RESHA)",
+            "Health authority of treatment (HATREAT)",
+            "PCT of residence - historic (RESPCT02)",
+            "PCT of residence - current (RESPCT06)",
+            "PCT area of treatment (PCTTREAT)",
+            "Strategic HA of residence - historic (RESTHA02)",
+            "Strategic HA of residence - current (RESTHA06)",
+            "Strategic HA area of treatment (STHATRET)"
+         ],
+         "Healthcare Resource Groups" : [
+            "Trust derived HRG (HRGNHSVN)"
+         ],
+         "Organisation" : [
+            "Provider care trust of responsibility - historic (PCTCODE02)",
+            "Provider care trust of responsibility - current (PCTCODE06)",
+            "Provider code - 3 character (PROCODE3)",
+            "Provider code - 5 character (PROCODE5)",
+            "Provider code treatment (PROCODET)"
+         ],
+         "Patient" : [
+            {
+               "field" : "Age at start of episode (STARTAGE)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(STARTAGE < 5).then(\"0-4\"), when(STARTAGE < 10).then(\"5-9\"), when(STARTAGE < 15).then(\"10-14\"), when(STARTAGE < 20).then(\"15-19\"), when(STARTAGE < 25).then(\"20-24\"), when(STARTAGE < 30).then(\"25-29\"), when(STARTAGE < 35).then(\"30-34\"), when(STARTAGE < 40).then(\"35-39\"), when(STARTAGE < 45).then(\"40-44\"), when(STARTAGE < 50).then(\"45-49\"), when(STARTAGE < 55).then(\"50-54\"), when(STARTAGE < 60).then(\"55-59\"), when(STARTAGE < 65).then(\"60-64\"), when(STARTAGE < 70).then(\"65-69\"), when(STARTAGE < 75).then(\"70-74\"), when(STARTAGE < 80).then(\"75-79\"), when(STARTAGE < 85).then(\"80-84\"), when(STARTAGE <= 120).then(\"85+\"), otherwise=\"unknown\")",
+                     "label" : "Quinary start age (5 year bands)"
+                  },
+                  {
+                     "definition" : "case(when(STARTAGE < 5).then(\"0-4\"), when(STARTAGE < 15).then(\"5-14\"), when(STARTAGE < 45).then(\"15-44\"), when(STARTAGE < 65).then(\"45-64\"), when(STARTAGE < 75).then(\"65-74\"), when(STARTAGE < 85).then(\"75-84\"), when(STARTAGE <= 120).then(\"85+\"), otherwise=\"unknown\")",
+                     "label" : "Standard start age (0-4, 5-14, 15-44, 45-64, 65-74, 75-84, 85+]"
+                  }
+               ]
+            },
+            "Ethnic origin (ETHNOS)",
+            "Sex of patient (SEX)"
+         ],
+         "Socio-economic" : [
+            "Lower Super Output Area - historic (LSOA01)",
+            "Lower Super Output Area - current (LSOA11)",
+            "Middle Super Output Area - historic (MSOA01)",
+            "Middle Super Output Area - current (MSOA11)",
+            "Rural / urban indicator (RURURB_IND)",
+            "IMD Crime (IMD04C)",
+            "IMD Education, Skills and Training (IMD04ED)",
+            "IMD Health and Disability (IMD04HD)",
+            "IMD Barriers to Housing and Service (IMD04HS)",
+            "IMD Income (IMD04I)",
+            "IMD Income Affecting Older People (IMD04IA)",
+            "IMD Income Affecting Children (IMD04IC)",
+            "IMD Living Environment (IMD04LE)",
+            "IMD Overall Rank (IMD04RK)",
+            "IMD Decile Group (IMD04_DECILE)"
+         ]
+      },
+      "guidance" : "A bespoke tabulation groups selected characteristics together with numerical measures. Each request covers one output format. Detailed combinations can create large tables.",
+      "measures" : [
+         "Total attendances",
+         "Total first attendances",
+         "Time waited (days)",
+         "Mean time waited",
+         "Median time waited",
+         "Time waited denominator",
+         "Total subsequent attendances",
+         "All appointments (attended and did not attend or cancellation)"
       ],
-      "Clinical data": [
-        "Main specialty (MAINSPEF)", "Treatment specialty (TRETSPEF)", "Patient classification (CLASSPAT)",
-        {"field":"Diagnosis (primary)","groupings":["Primary diagnosis - 3 character (DIAG_3_01)","Primary diagnosis - 4 character (DIAG_4_01)"]},
-        {"field":"Diagnosis (all)","groupings":["All diagnoses - 3 character (DIAG_3_NN)","All diagnoses - 4 character (DIAG_4_NN)"]},
-        {"field":"Procedure and intervention (main)","groupings":["Main operation - 3 character (OPERTN_3_01)"]},
-        {"field":"Procedure and intervention (all)","groupings":["All operations - 3 character (OPERTN_3_NN)"]}
-      ],
-      "Healthcare Resource Groups": ["Trust derived HRG (HRGNHSVN)"],
-      "Geographical": ["Health authority of residence (RESHA)", "Health authority of treatment (HATREAT)", "PCT of residence - historic (RESPCT02)", "PCT of residence - current (RESPCT06)", "PCT area of treatment (PCTTREAT)", "Strategic HA of residence - historic (RESTHA02)", "Strategic HA of residence - current (RESTHA06)", "Strategic HA area of treatment (STHATRET)"],
-      "Organisation": ["Provider care trust of responsibility - historic (PCTCODE02)", "Provider care trust of responsibility - current (PCTCODE06)", "Provider code - 3 character (PROCODE3)", "Provider code - 5 character (PROCODE5)", "Provider code treatment (PROCODET)"],
-      "Socio-economic": ["Lower Super Output Area - historic (LSOA01)", "Lower Super Output Area - current (LSOA11)", "Middle Super Output Area - historic (MSOA01)", "Middle Super Output Area - current (MSOA11)", "Rural / urban indicator (RURURB_IND)", "IMD Crime (IMD04C)", "IMD Education, Skills and Training (IMD04ED)", "IMD Health and Disability (IMD04HD)", "IMD Barriers to Housing and Service (IMD04HS)", "IMD Income (IMD04I)", "IMD Income Affecting Older People (IMD04IA)", "IMD Income Affecting Children (IMD04IC)", "IMD Living Environment (IMD04LE)", "IMD Overall Rank (IMD04RK)", "IMD Decile Group (IMD04_DECILE)"],
-      "Durations": ["Time waited (first attendances only)"]
-    },
-    "measures": ["Total attendances", "Total first attendances", "Time waited (days)", "Mean time waited", "Median time waited", "Time waited denominator", "Total subsequent attendances", "All appointments (attended and did not attend or cancellation)"]
-  }
+      "short" : "OP",
+      "since" : "2003-04",
+      "title" : "Outpatient"
+   }
 }

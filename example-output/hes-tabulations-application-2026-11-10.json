@@ -1,66 +1,75 @@
 {
-  "formName": "HES Summary Analysis Tabulations",
-  "prototype": true,
-  "submittedAt": "2026-11-10T22:19:25.649Z",
-  "applicant": {
-    "requestTitle": "foobar",
-    "organisation": "aperture science",
-    "applicantName": "bob smith",
-    "email": "foo@example.com",
-    "telephone": "",
-    "purpose": "world domination",
-    "commercial": "no",
-    "commercialExplanation": "",
-    "methods": "totally-non-evil ones",
-    "outputs": "a nice spreadsheet for my mum",
-    "datasets": [
-      "apc"
-    ]
-  },
-  "datasets": {
-    "apc": {
-      "name": "Admitted Patient Care",
-      "years": [
-        "Most recent year available (provisional)"
+   "applicant" : {
+      "applicantName" : "bob smith",
+      "commercial" : "no",
+      "commercialExplanation" : "",
+      "datasets" : [
+         "apc"
       ],
-      "fields": [
-        {
-          "field": "Age at start of episode (STARTAGE)",
-          "groupings": [
-            "Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+)"
-          ]
-        },
-        {
-          "field": "Method of admission (ADMIMETH)",
-          "groupings": [
-            "Standard breakdown (elective, emergency, other)"
-          ]
-        },
-        {
-          "field": "Diagnosis (primary)",
-          "groupings": [
-            "Primary diagnosis – 4 character (DIAG_4_01)"
-          ]
-        }
-      ],
-      "measures": [
-        "Count of Finished Discharge Episodes (FDEs)"
-      ],
-      "removeStandardRules": [
-        "yes"
-      ],
-      "filters": [
-        {
-          "field": "Primary diagnosis – 4 character (DIAG_4_01)",
-          "condition": "oneOf",
-          "value": "J14, J15, J16, J17"
-        },
-        {
-          "field": "Method of admission (ADMIMETH)",
-          "condition": "oneOf",
-          "value": "11,12,15"
-        }
-      ]
-    }
-  }
+      "email" : "foo@example.com",
+      "methods" : "totally-non-evil ones",
+      "organisation" : "aperture science",
+      "outputs" : "a nice spreadsheet for my mum",
+      "purpose" : "world domination",
+      "requestTitle" : "foobar",
+      "telephone" : ""
+   },
+   "datasets" : {
+      "apc" : {
+         "fields" : [
+            {
+               "field" : "Age at start of episode (STARTAGE)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(STARTAGE < 5).then(\"0-4\"), when(STARTAGE < 15).then(\"5-14\"), when(STARTAGE < 45).then(\"15-44\"), when(STARTAGE < 65).then(\"45-64\"), when(STARTAGE < 75).then(\"65-74\"), when(STARTAGE < 85).then(\"75-84\"), when(STARTAGE <= 120).then(\"85+\"), otherwise=\"unknown\")",
+                     "label" : "Standard start age (0-4, 5-14, 15-44, 45-64, 65-74, 75-84, 85+]"
+                  }
+               ]
+            },
+            {
+               "field" : "Method of admission (ADMIMETH)",
+               "groupings" : [
+                  {
+                     "definition" : "case(when(ADMIMETH.is_in([\"11\",\"12\",\"13\"])).then(\"elective\"), when(ADMIMETH.is_in([\"21\",\"22\",\"23\",\"24\",\"25\",\"28\",\"2A\",\"2B\",\"2C\",\"2D\"])).then(\"emergency\"), when(ADMIMETH.is_in([\"31\",\"32\",\"81\",\"82\",\"83\"])).then(\"other\"), otherwise=\"unknown\")",
+                     "label" : "Standard breakdown (elective, emergency, other)"
+                  }
+               ]
+            },
+            {
+               "field" : "Diagnosis (primary)",
+               "groupings" : [
+                  {
+                     "definition" : "DIAG_4_01",
+                     "label" : "Primary diagnosis - 4 character (DIAG_4_01)"
+                  }
+               ]
+            }
+         ],
+         "filters" : [
+            {
+               "condition" : "oneOf",
+               "field" : "Primary diagnosis – 4 character (DIAG_4_01)",
+               "value" : "J14, J15, J16, J17"
+            },
+            {
+               "condition" : "oneOf",
+               "field" : "Method of admission (ADMIMETH)",
+               "value" : "11,12,15"
+            }
+         ],
+         "measures" : [
+            "Count of Finished Discharge Episodes (FDEs)"
+         ],
+         "name" : "Admitted Patient Care",
+         "removeStandardRules" : [
+            "yes"
+         ],
+         "years" : [
+            "Most recent year available (provisional)"
+         ]
+      }
+   },
+   "formName" : "HES Summary Analysis Tabulations",
+   "prototype" : true,
+   "submittedAt" : "2026-11-10T22:19:25.649Z"
 }

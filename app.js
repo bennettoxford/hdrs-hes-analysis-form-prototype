@@ -16,7 +16,11 @@ const fieldList = (fields, key, id) => `<div class="check-list">${fields.map((it
   const field=typeof item==='string' ? item : item.field;
   const groupings=typeof item==='string' ? [] : item.groupings;
   const fieldId=`${id}-${i}`;
-  return `<div class="field-choice"><label><input type="checkbox" name="${key}Fields" value="${escapeHtml(field)}" id="${fieldId}"><span>${escapeHtml(field)}</span></label>${groupings.length?`<div class="field-children" aria-label="Groupings for ${escapeHtml(field)}">${groupings.map((grouping,groupingIndex)=>`<label><input type="checkbox" name="${key}FieldGroupings" value="${escapeHtml(grouping)}" data-field-parent="${fieldId}" disabled><span>${escapeHtml(grouping)}</span></label>`).join('')}</div>`:''}</div>`;
+  return `<div class="field-choice"><label><input type="checkbox" name="${key}Fields" value="${escapeHtml(field)}" id="${fieldId}"><span>${escapeHtml(field)}</span></label>${groupings.length?`<div class="field-children" aria-label="Groupings for ${escapeHtml(field)}">${groupings.map(grouping=>{
+    const label=typeof grouping==='string' ? grouping : grouping.label;
+    const definition=typeof grouping==='string' ? '' : grouping.definition;
+    return `<label><input type="checkbox" name="${key}FieldGroupings" value="${escapeHtml(label)}" data-definition="${escapeHtml(definition)}" data-field-parent="${fieldId}" disabled><span>${escapeHtml(label)}</span></label>`;
+  }).join('')}</div>`:''}</div>`;
 }).join('')}</div>`;
 
 function makeStep(key, product, number) {
@@ -127,7 +131,7 @@ function valuesIn(section) {
 function selectedFields(section,key) {
   return [...section.querySelectorAll(`input[name="${key}Fields"]:checked`)].map(input=>({
     field:input.value,
-    groupings:[...input.closest('.field-choice').querySelectorAll('.field-children input:checked')].map(grouping=>grouping.value)
+    groupings:[...input.closest('.field-choice').querySelectorAll('.field-children input:checked')].map(grouping=>({label:grouping.value,definition:grouping.dataset.definition}))
   }));
 }
 
