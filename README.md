@@ -4,6 +4,10 @@ This repository contains a browser-based demonstration form for applications to 
 
 This is a front-end prototype. It does not submit applications to NHS England, connect to a server, or validate HES requests. The downloaded JSON is a local representation of the answers for demonstration and further development.
 
+This was written with the assistance of an AI agent, see AGENTS.md for more information.
+There are no guarantees of the functionality of this prototype,
+its function is aimed purely as a requirements discussion and exploration piece.
+
 ## Project structure
 
 | File or folder | Purpose |
