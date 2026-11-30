@@ -1,5 +1,6 @@
 {
    "ae" : {
+      "table_id" : "ec",
       "groups" : {
          "Attendance and timing" : [
             "Arrival mode (AEARRIVALMODE)",
@@ -115,6 +116,7 @@
       "title" : "Accident and Emergency"
    },
    "apc" : {
+      "table_id" : "apc",
       "groups" : {
          "Admission and discharge" : [
             {
@@ -322,6 +324,7 @@
       "title" : "Admitted Patient Care"
    },
    "op" : {
+      "table_id" : "opa",
       "groups" : {
          "Attendance and timing" : [
             {

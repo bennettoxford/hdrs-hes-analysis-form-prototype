@@ -5,6 +5,7 @@ const host = document.querySelector('#dataset-steps');
 const back = document.querySelector('#back-button');
 const next = document.querySelector('#next-button');
 const submit = document.querySelector('#submit-button');
+const downloadEhrql = document.querySelector('#download-ehrql-button');
 const error = document.querySelector('#form-error');
 let steps = [];
 let activeIndex = 0;
@@ -91,7 +92,7 @@ function showStep(index, scroll=true) {
   document.querySelector('#step-title').textContent=activeIndex===0?'Applicant details':`${catalog[steps[activeIndex].dataset.dataset].short} data product`;
   document.querySelector('#progress-bar').style.width=`${(activeIndex+1)/steps.length*100}%`;
   const isFinalDatasetStep=activeIndex>0 && activeIndex===steps.length-1;
-  back.hidden=activeIndex===0;next.hidden=isFinalDatasetStep;submit.hidden=!isFinalDatasetStep;
+  back.hidden=activeIndex===0;next.hidden=isFinalDatasetStep;submit.hidden=!isFinalDatasetStep;downloadEhrql.hidden=!isFinalDatasetStep;
   error.hidden=true;
   if(scroll) window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -158,8 +159,7 @@ form.addEventListener('click',event=>{
 next.addEventListener('click',()=>{if(validateStep()) showStep(activeIndex+1);});
 back.addEventListener('click',()=>showStep(activeIndex-1));
 
-form.addEventListener('submit',event=>{
-  event.preventDefault();if(!validateStep()) return;
+function collectApplicationOutput() {
   const applicant=valuesIn(steps[0]);
   const datasets={};
   selectedDatasets().forEach(key=>{
@@ -175,7 +175,125 @@ form.addEventListener('submit',event=>{
     ]));
     datasets[key]={name:catalog[key].title,...datasetData};
   });
-  const output={formName:'HES Summary Analysis Tabulations',prototype:true,submittedAt:new Date().toISOString(),applicant,datasets};
+  return {formName:'HES Summary Analysis Tabulations',prototype:true,submittedAt:new Date().toISOString(),applicant,datasets};
+}
+
+const pythonString = value => JSON.stringify(String(value));
+const identifier = value => value.toLowerCase().replace(/[^a-z0-9_]+/g,'_').replace(/^_+|_+$/g,'') || 'field';
+const fieldCode = value => value.match(/\(([A-Z][A-Z0-9_]*)\)/)?.[1].toLowerCase() || null;
+
+function tableYearCode(dataset) {
+  const selected=dataset.years || [];
+  if(selected.some(year=>year.includes('ten-year'))) return '1525';
+  if(selected.some(year=>year.includes('five-year'))) return '2025';
+  // Provisional and finalised versions currently use the same table.
+  return '2425';
+}
+
+function pythonExpression(definition, tableVariable) {
+  return definition.replace(/("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b([A-Z][A-Z0-9_]*)\b/g,
+    (match, quoted, field) => quoted || `${tableVariable}.${field.toLowerCase()}`);
+}
+
+function filterExpression(filter, tableVariable, selectedExpressions) {
+  const series=selectedExpressions.get(filter.field) || `${tableVariable}.${fieldCode(filter.field) || identifier(filter.field)}`;
+  const values=filter.value.split(',').map(value=>value.trim()).filter(Boolean);
+  if(filter.condition==='oneOf') return `${series}.is_in([${values.map(pythonString).join(', ')}])`;
+  if(filter.condition==='contains') return `${series}.contains(${pythonString(filter.value)})`;
+  if(filter.condition==='greaterThan' || filter.condition==='lessThan') {
+    const number=Number(filter.value);
+    const literal=Number.isFinite(number) && filter.value.trim()!=='' ? String(number) : pythonString(filter.value);
+    return `${series} ${filter.condition==='greaterThan'?'>':'<'} ${literal}`;
+  }
+  return `${series} ${filter.condition==='notEquals'?'!=':'=='} ${pythonString(filter.value)}`;
+}
+
+function generateEhrqlDefinition(application) {
+  const tableDefinitions=[];
+  const eventTables=[];
+  const populations=[];
+  let usesCase=false;
+  Object.entries(application.datasets).forEach(([key, data])=>{
+    const product=catalog[key];
+    const tableName=`artificial_hes_${product.table_id}_${tableYearCode(data)}`;
+    const tableVariable=`hes_${identifier(product.table_id)}`;
+    const baseVariable=`${tableVariable}_source`;
+    const selectedExpressions=new Map();
+    const eventColumns=[];
+    const aliases=new Set();
+    const addColumn=(label, expression)=>{
+      let name=identifier(label);
+      if(aliases.has(name)) name=`${name}_${aliases.size+1}`;
+      aliases.add(name);
+      eventColumns.push({name,expression});
+      return expression;
+    };
+
+    (data.fields || []).forEach(field=>{
+      const parentCode=fieldCode(field.field);
+      if(parentCode) {
+        const rawExpression=`${tableVariable}.${parentCode.toLowerCase()}`;
+        if(!(field.groupings || []).length) addColumn(parentCode,rawExpression);
+        selectedExpressions.set(field.field,rawExpression.replaceAll(tableVariable,baseVariable));
+      }
+      (field.groupings || []).forEach(grouping=>{
+        const expression=pythonExpression(grouping.definition,tableVariable);
+        usesCase ||= /\bcase\s*\(/.test(grouping.definition);
+        const name=identifier(`${field.field} ${grouping.label}`);
+        addColumn(name,expression);
+        selectedExpressions.set(grouping.label,expression.replaceAll(tableVariable,baseVariable));
+      });
+    });
+
+    const lines=[`${baseVariable} = ${tableName}`];
+    const conditions=[];
+    if(key==='apc' && !(data.removeStandardRules || []).includes('yes')) {
+      conditions.push(`${baseVariable}.classpat.is_in(["1", "2", "5"])`);
+      conditions.push(`${baseVariable}.epistat == "3"`);
+    }
+    if(key==='apc') {
+      (data.measures || []).filter(measure=>/^Count of .*episodes\b/i.test(measure)).forEach(measure=>{
+        const field=measure.match(/\(([^()]+)\)\s*$/)?.[1]?.replace(/s$/,'').toLowerCase();
+        if(field) conditions.push(`${baseVariable}.${field} == 1`);
+      });
+    }
+    (data.filters || []).forEach(filter=>conditions.push(filterExpression(filter,baseVariable,selectedExpressions)));
+    lines.push(conditions.length
+      ? `${tableVariable} = ${conditions.reduce((expression,condition)=>`${expression}.where(${condition})`,baseVariable)}`
+      : `${tableVariable} = ${baseVariable}`);
+    populations.push(`${tableVariable}.exists_for_patient()`);
+    const columns=eventColumns.length ? eventColumns : [{name:'event',expression:`${tableVariable}.${fieldCode(data.fields?.[0]?.field) || 'patient_id'}`}];
+    const eventLines=[`dataset.add_event_table(\n    ${pythonString(key)},`];
+    columns.forEach(column=>eventLines.push(`    ${column.name}=${column.expression},`));
+    eventLines.push(')');
+    tableDefinitions.push(lines.join('\n'));
+    eventTables.push(eventLines.join('\n'));
+  });
+
+  const imports=['from ehrql import create_dataset'];
+  if(usesCase) imports[0]+=', case, when';
+  const uniqueTables=[...new Set(Object.keys(application.datasets).map(key=>{
+    const data=application.datasets[key];
+    return `artificial_hes_${catalog[key].table_id}_${tableYearCode(data)}`;
+  }))];
+  imports.push(`from ehrql.tables.national_sde import ${uniqueTables.join(', ')}`);
+  return `${imports.join('\n')}\n\ndataset = create_dataset()\n\n${tableDefinitions.join('\n\n')}\n\ndataset.define_population(${populations.join(' | ')})\n\n${eventTables.join('\n\n')}\n`;
+}
+
+function downloadFile(contents, filename, type) {
+  const blob=new Blob([contents],{type});const url=URL.createObjectURL(blob);const link=document.createElement('a');
+  link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+}
+
+downloadEhrql.addEventListener('click',()=>{
+  if(!validateStep()) return;
+  const application=collectApplicationOutput();
+  downloadFile(generateEhrqlDefinition(application),`dataset_definition-${new Date().toISOString().slice(0,10)}.py`,'text/x-python');
+});
+
+form.addEventListener('submit',event=>{
+  event.preventDefault();if(!validateStep()) return;
+  const output=collectApplicationOutput();
   const blob=new Blob([JSON.stringify(output,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');
   link.href=url;link.download=`hes-tabulations-application-${new Date().toISOString().slice(0,10)}.json`;document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
   form.hidden=true;document.querySelector('.progress-wrap').hidden=true;document.querySelector('.intro').hidden=true;document.querySelector('#success-panel').hidden=false;document.querySelector('#success-panel').focus();
