@@ -20,18 +20,33 @@
   "datasets": {
     "apc": {
       "name": "Admitted Patient Care",
-      "apcYears": [
+      "years": [
         "Most recent year available (provisional)"
       ],
-      "apcFields": [
-        "Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+)",
-        "Method of admission (ADMIMETH)",
-        "Primary diagnosis – 4 character (DIAG_4_01)"
+      "fields": [
+        {
+          "field": "Age at start of episode (STARTAGE)",
+          "groupings": [
+            "Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+)"
+          ]
+        },
+        {
+          "field": "Method of admission (ADMIMETH)",
+          "groupings": [
+            "Standard breakdown (elective, emergency, other)"
+          ]
+        },
+        {
+          "field": "Diagnosis (primary)",
+          "groupings": [
+            "Primary diagnosis – 4 character (DIAG_4_01)"
+          ]
+        }
       ],
-      "apcMeasures": [
+      "measures": [
         "Count of Finished Discharge Episodes (FDEs)"
       ],
-      "apcRemoveStandardRules": [
+      "removeStandardRules": [
         "yes"
       ],
       "filters": [

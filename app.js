@@ -3,8 +3,8 @@ const catalog = {
     title: 'Accident and Emergency', short: 'A&E', since: '2007–08',
     guidance: 'A bespoke tabulation groups selected characteristics together with numerical measures. Each request covers one output format. Detailed combinations can create large tables.',
     groups: {
-      Patient: ['Age on arrival (ARRIVALAGE)', 'Quinary start age (5 year bands)', 'Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+)', 'Ethnic origin (ETHNOS)', 'Sex of patient (SEX)'],
-      'Attendance and timing': ['Arrival mode (AEARRIVALMODE)', 'Attendance category (AEATTENDCAT)', 'Attendance disposal (AEATTENDDISP)', 'Patient group (AEPATGROUP)', 'Arrival date (ARRIVALDATE)', 'Fiscal quarter of arrival', 'Fiscal month of arrival', 'Day of the week', 'Arrival time (ARRIVALTIME)', 'Initial assessment time (INITTIME)', 'Time seen for treatment (TRETTIME)', 'Conclusion time (CONCLTIME)', 'Departure time (DEPTIME)', 'Duration to assessment (INITDUR)', 'Duration to treatment (TRETDUR)', 'Duration to conclusion (CONCLDUR)', 'Duration to departure (DEPDUR)', 'Source of referral (AEREFSOURCE)'],
+      Patient: [{field:'Age on arrival (ARRIVALAGE)',groupings:['Quinary start age (5 year bands)','Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+]']}, 'Ethnic origin (ETHNOS)', 'Sex of patient (SEX)'],
+      'Attendance and timing': ['Arrival mode (AEARRIVALMODE)', 'Attendance category (AEATTENDCAT)', 'Attendance disposal (AEATTENDDISP)', 'Patient group (AEPATGROUP)', {field:'Arrival date (ARRIVALDATE)',groupings:['Fiscal quarter of arrival','Fiscal month of arrival','Day of the week']}, 'Arrival time (ARRIVALTIME)', 'Initial assessment time (INITTIME)', 'Time seen for treatment (TRETTIME)', 'Conclusion time (CONCLTIME)', 'Departure time (DEPTIME)', 'Duration to assessment (INITDUR)', 'Duration to treatment (TRETDUR)', 'Duration to conclusion (CONCLDUR)', 'Duration to departure (DEPDUR)', 'Source of referral (AEREFSOURCE)'],
       'Clinical data': ['Primary A&E diagnosis – 2 character (DIAG2_N)', 'Diagnosis schema (DIAGSCHEME)', 'First A&E investigation – 2 character (INVEST_N)', 'First A&E treatment – 2 character (TREAT2_N)'],
       Residence: ['2001 Census Output Area (OACODE6)', 'County of residence (RESCTY)', 'Current PCT of residence (RESPCT06)', 'Region of residence (RESRO)', 'Current Strategic HA of residence (RESTHA06)', 'LA district of residence (RESLADST)'],
       Treatment: ['Government Office region of treatment (GORTREAT)', 'Health authority of treatment (HATREAT)', 'PCT of treatment (PCTTREAT)', 'Region of treatment (ROTREAT)', 'Strategic HA of treatment (STHATRET)'],
@@ -19,12 +19,24 @@ const catalog = {
     title: 'Admitted Patient Care', short: 'APC', since: '1989–90',
     guidance: 'This product includes Maternity and Adult Critical Care. HES is episode based: an episode is care under one consultant; a spell is the period between admission and discharge. A person may have multiple spells in a year.',
     groups: {
-      Patient: ['Age at start of episode (STARTAGE)', 'Quinary start age (5 year bands)', 'Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+)', 'Ethnic origin (ETHNOS)', 'Sex of patient (SEX)'],
-      'Admission and discharge': ['Method of admission (ADMIMETH)', 'Standard admission breakdown (elective, emergency, other)', 'Method of discharge (DISMETH)', 'Standard discharge breakdown (live, dead)', 'Date of admission (ADMIDATE)', 'Month of admission', 'Quarter of admission', 'Date of discharge (DISDATE)', 'Month of discharge', 'Quarter of discharge'],
-      'Clinical data': ['Main specialty (MAINSPEF)', 'Treatment specialty (TRETSPEF)', 'Patient classification (CLASSPAT)', 'Primary diagnosis – 3 character (DIAG_3_01)', 'Primary diagnosis – 4 character (DIAG_4_01)', 'External cause code – 3 characters (CAUSE3)', 'External cause code – 4 characters (CAUSE4)', 'All diagnoses – 3 character (DIAG_3_NN)', 'All diagnoses – 4 character (DIAG_4_NN)', 'Main operation – 3 character (OPERTN_3_01)', 'Main operation – 4 character (OPERTN_4_01)', 'All operations – 3 character (OPERTN_3_NN)', 'All operations – 4 character (OPERTN_4_NN)'],
+      Patient: [{field:'Age at start of episode (STARTAGE)',groupings:['Quinary start age (5 year bands)','Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+]']}, 'Ethnic origin (ETHNOS)', 'Sex of patient (SEX)'],
+      'Admission and discharge': [
+        {field:'Method of admission (ADMIMETH)',groupings:['Standard breakdown (elective, emergency, other)']},
+        {field:'Method of discharge (DISMETH)',groupings:['Standard breakdown (live, dead)']},
+        {field:'Date of admission (ADMIDATE)',groupings:['Month of admission','Quarter of admission']},
+        {field:'Date of discharge (DISDATE)',groupings:['Month of discharge','Quarter of discharge']}
+      ],
+      'Clinical data': [
+        'Main specialty (MAINSPEF)', 'Treatment specialty (TRETSPEF)', 'Patient classification (CLASSPAT)',
+        {field:'Diagnosis (primary)',groupings:['Primary diagnosis – 3 character (DIAG_3_01)','Primary diagnosis – 4 character (DIAG_4_01)']},
+        {field:'External cause code',groupings:['External cause code – 3 characters (CAUSE3)','External cause code – 4 characters (CAUSE4)']},
+        {field:'Diagnosis (all)',groupings:['All diagnoses – 3 character (DIAG_3_NN)','All diagnoses – 4 character (DIAG_4_NN)']},
+        {field:'Procedure and intervention (main)',groupings:['Main operation – 3 character (OPERTN_3_01)','Main operation – 4 character (OPERTN_4_01)']},
+        {field:'Procedure and intervention (all)',groupings:['All operations – 3 character (OPERTN_3_NN)','All operations – 4 character (OPERTN_4_NN)']}
+      ],
       'Healthcare Resource Groups': ['Latest available HRG code'],
       Geographical: ['Health authority of residence (RESHA)', 'Health authority of treatment (HATREAT)', 'PCT of residence – historic (RESPCT02)', 'PCT of residence – current (RESPCT06)', 'PCT area of treatment (PCTTREAT)', 'Strategic HA of residence – historic (RESTHA02)', 'Strategic HA of residence – current (RESTHA06)', 'Strategic HA area of treatment (STHATRET)'],
-      Organisation: ['Provider care trust of responsibility – historic (PCTCODE02)', 'Provider care trust of responsibility – current (PCTCODE06)', 'Provider code – 3 character (PROCODE3)', 'Provider code – 5 character (PROCODE5)'],
+      Organisation: ['Provider care trust of responsibility – historic (PCTCODE02)', 'Provider care trust of responsibility – current (PCTCODE06)', 'Provider code – 3 character (PROCODE3)', 'Provider code – 5 character (PROCODE5)', 'Site code (SITRET)'],
       'Socio-economic': ['Lower Super Output Area – historic (LSOA01)', 'Lower Super Output Area – current (LSOA11)', 'Middle Super Output Area – historic (MSOA01)', 'Middle Super Output Area – current (MSOA11)', 'Rural / urban indicator (RURURB_IND)', 'IMD Crime (IMD04C)', 'IMD Education, Skills and Training (IMD04ED)', 'IMD Health and Disability (IMD04HD)', 'IMD Barriers to Housing and Service (IMD04HS)', 'IMD Income (IMD04I)', 'IMD Income Affecting Older People (IMD04IA)', 'IMD Income Affecting Children (IMD04IC)', 'IMD Living Environment (IMD04LE)', 'IMD Overall Rank (IMD04RK)', 'IMD Decile Group (IMD04_DECILE)'],
       Durations: ['Episode length (EPIDUR)', 'Spell length (SPELLDUR) – discharge episodes', 'Time waited – admission episodes'],
       Maternity: ['Labour / delivery onset method (DELONSET)', 'Gestation length (GESTAT1)', 'Birth weight (BIRWEIT1)', 'Antenatal days of stay (ANETDUR)', 'Postnatal stay in days (POSTDUR)', 'Anaesthetic during labour / delivery (DELPREN)']
@@ -35,9 +47,21 @@ const catalog = {
     title: 'Outpatient', short: 'OP', since: '2003–04',
     guidance: 'A bespoke tabulation groups selected characteristics together with numerical measures. Each request covers one output format. Detailed combinations can create large tables.',
     groups: {
-      Patient: ['Age at start of episode (STARTAGE)', 'Quinary start age (5 year bands)', 'Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+)', 'Ethnic origin (ETHNOS)', 'Sex of patient (SEX)'],
-      'Attendance and timing': ['Attendance type (ATENTYPE)', 'Full attendance type breakdown', 'Standard attendance breakdown (attended, did not attend, hospital cancellation, patient cancellation)', 'Attended (ATTENDED)', 'Outcome of attendance (OUTCOME)', 'Appointment date (APPTDATE)', 'Month of appointment', 'Quarter of appointment', 'Date of last Did Not Attend or Patient Cancellation (DNADATE)', 'Month of last did not attend', 'Quarter of last did not attend'],
-      'Clinical data': ['Main specialty (MAINSPEF)', 'Treatment specialty (TRETSPEF)', 'Patient classification (CLASSPAT)', 'Primary diagnosis – 3 character (DIAG_3_01)', 'Primary diagnosis – 4 character (DIAG_4_01)', 'All diagnoses – 3 character (DIAG_3_NN)', 'All diagnoses – 4 character (DIAG_4_NN)', 'Main operation – 3 character (OPERTN_3_01)', 'All operations – 3 character (OPERTN_3_NN)'],
+      Patient: [{field:'Age at start of episode (STARTAGE)',groupings:['Quinary start age (5 year bands)','Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+]']}, 'Ethnic origin (ETHNOS)', 'Sex of patient (SEX)'],
+      'Attendance and timing': [
+        {field:'Attendance type (ATENTYPE)',groupings:['Full attendance type breakdown','Standard attendance breakdown (attended, did not attend, hospital cancellation, patient cancellation)']},
+        {field:'Attended (ATTENDED)',groupings:['Standard breakdown (live, dead)']},
+        {field:'Outcome of attendance (OUTCOME)',groupings:['Standard breakdown (live, dead)']},
+        {field:'Appointment date (APPTDATE)',groupings:['Month of appointment','Quarter of appointment']},
+        {field:'Date of last Did Not Attend or Patient Cancellation (DNADATE)',groupings:['Month of last did not attend','Quarter of last did not attend']}
+      ],
+      'Clinical data': [
+        'Main specialty (MAINSPEF)', 'Treatment specialty (TRETSPEF)', 'Patient classification (CLASSPAT)',
+        {field:'Diagnosis (primary)',groupings:['Primary diagnosis – 3 character (DIAG_3_01)','Primary diagnosis – 4 character (DIAG_4_01)']},
+        {field:'Diagnosis (all)',groupings:['All diagnoses – 3 character (DIAG_3_NN)','All diagnoses – 4 character (DIAG_4_NN)']},
+        {field:'Procedure and intervention (main)',groupings:['Main operation – 3 character (OPERTN_3_01)']},
+        {field:'Procedure and intervention (all)',groupings:['All operations – 3 character (OPERTN_3_NN)']}
+      ],
       'Healthcare Resource Groups': ['Trust derived HRG (HRGNHSVN)'],
       Geographical: ['Health authority of residence (RESHA)', 'Health authority of treatment (HATREAT)', 'PCT of residence – historic (RESPCT02)', 'PCT of residence – current (RESPCT06)', 'PCT area of treatment (PCTTREAT)', 'Strategic HA of residence – historic (RESTHA02)', 'Strategic HA of residence – current (RESTHA06)', 'Strategic HA area of treatment (STHATRET)'],
       Organisation: ['Provider care trust of responsibility – historic (PCTCODE02)', 'Provider care trust of responsibility – current (PCTCODE06)', 'Provider code – 3 character (PROCODE3)', 'Provider code – 5 character (PROCODE5)', 'Provider code treatment (PROCODET)'],
@@ -60,9 +84,15 @@ let activeIndex = 0;
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const slug = value => value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const list = (values, name, id) => `<div class="check-list">${values.map((value,i)=>`<label><input type="checkbox" name="${name}" value="${escapeHtml(value)}" id="${id}-${i}"><span>${escapeHtml(value)}</span></label>`).join('')}</div>`;
+const fieldList = (fields, key, id) => `<div class="check-list">${fields.map((item,i)=>{
+  const field=typeof item==='string' ? item : item.field;
+  const groupings=typeof item==='string' ? [] : item.groupings;
+  const fieldId=`${id}-${i}`;
+  return `<div class="field-choice"><label><input type="checkbox" name="${key}Fields" value="${escapeHtml(field)}" id="${fieldId}"><span>${escapeHtml(field)}</span></label>${groupings.length?`<div class="field-children" aria-label="Groupings for ${escapeHtml(field)}">${groupings.map((grouping,groupingIndex)=>`<label><input type="checkbox" name="${key}FieldGroupings" value="${escapeHtml(grouping)}" data-field-parent="${fieldId}" disabled><span>${escapeHtml(grouping)}</span></label>`).join('')}</div>`:''}</div>`;
+}).join('')}</div>`;
 
 function makeStep(key, product, number) {
-  const groups = Object.entries(product.groups).map(([name, fields])=>`<div class="field-group"><h4>${escapeHtml(name)}</h4>${list(fields,`${key}Fields`,`${key}-${slug(name)}`)}</div>`).join('');
+  const groups = Object.entries(product.groups).map(([name, fields])=>`<div class="field-group"><h4>${escapeHtml(name)}</h4>${fieldList(fields,key,`${key}-${slug(name)}`)}</div>`).join('');
   const years = ['Most recent year available (provisional)','Most recent year available (finalised)','Most recent five-year time series (finalised)','Most recent ten-year time series (finalised)'];
   const measures = list(product.measures,`${key}Measures`,`${key}-measure`);
   const apc = key==='apc' ? `<div class="filters-box"><p class="section-help">Standard HES rules include finished consultant episodes, ordinary and day-case patients (CLASSPAT 1, 2 and 5; EPISTAT 3), NHS and private patients, and well babies.</p><label class="choice"><input type="checkbox" name="apcRemoveStandardRules" value="yes"><span>Remove the standard HES rules. I understand results may no longer match published statistics.</span></label></div>` : '';
@@ -89,11 +119,20 @@ function selectedDatasets() { return [...form.querySelectorAll('input[name="data
 function updateFilterFields(key) {
   const section=host.querySelector(`[data-dataset="${key}"]`);
   if(!section) return;
-  const choices=[...section.querySelectorAll(`input[name="${key}Fields"]:checked`)].map(input=>input.value);
+  const choices=[...section.querySelectorAll(`input[name="${key}Fields"]:checked, input[name="${key}FieldGroupings"]:checked`)].map(input=>input.value);
   section.querySelectorAll('.filter-field').forEach(select=>{
     const old=select.value;
     select.innerHTML=`<option value="">Choose a field</option>${choices.map(field=>`<option value="${escapeHtml(field)}">${escapeHtml(field)}</option>`).join('')}`;
     if(choices.includes(old)) select.value=old;
+  });
+}
+
+function updateFieldGroupings(fieldInput) {
+  const wrapper=fieldInput.closest('.field-choice');
+  if(!wrapper) return;
+  wrapper.querySelectorAll('.field-children input').forEach(input=>{
+    input.disabled=!fieldInput.checked;
+    if(!fieldInput.checked) input.checked=false;
   });
 }
 
@@ -157,13 +196,23 @@ function valuesIn(section) {
   return values;
 }
 
+function selectedFields(section,key) {
+  return [...section.querySelectorAll(`input[name="${key}Fields"]:checked`)].map(input=>({
+    field:input.value,
+    groupings:[...input.closest('.field-choice').querySelectorAll('.field-children input:checked')].map(grouping=>grouping.value)
+  }));
+}
+
 form.addEventListener('change',event=>{
   if(event.target.matches('input[name="datasets"]')) rebuildSteps();
   if(event.target.name==='commercial') {
     const show=event.target.value==='yes';const wrapper=document.querySelector('#commercial-details');
     wrapper.hidden=!show;wrapper.querySelector('textarea').required=show;
   }
-  if(event.target.name.endsWith('Fields')) updateFilterFields(event.target.closest('.dataset-step').dataset.dataset);
+  if(event.target.matches('input[name$="Fields"]')) updateFieldGroupings(event.target);
+  if(event.target.matches('input[name$="Fields"], input[name$="FieldGroupings"]')) {
+    updateFilterFields(event.target.closest('.dataset-step').dataset.dataset);
+  }
 });
 form.addEventListener('click',event=>{
   const add=event.target.closest('[data-add-filter]');
@@ -184,8 +233,15 @@ form.addEventListener('submit',event=>{
   selectedDatasets().forEach(key=>{
     const section=host.querySelector(`[data-dataset="${key}"]`);
     const data=valuesIn(section);
+    data.fields=selectedFields(section,key);
+    delete data[`${key}Fields`];
+    delete data[`${key}FieldGroupings`];
     data.filters=[...section.querySelectorAll('.filter-row')].map(row=>({field:row.querySelector('.filter-field').value,condition:row.querySelector('.filter-operator').value,value:row.querySelector('.filter-value').value.trim()})).filter(filter=>filter.field && filter.value);
-    datasets[key]={name:catalog[key].title,...data};
+    const datasetData=Object.fromEntries(Object.entries(data).map(([field,value])=>[
+      field.startsWith(key) ? field.slice(key.length, key.length+1).toLowerCase()+field.slice(key.length+1) : field,
+      value
+    ]));
+    datasets[key]={name:catalog[key].title,...datasetData};
   });
   const output={formName:'HES Summary Analysis Tabulations',prototype:true,submittedAt:new Date().toISOString(),applicant,datasets};
   const blob=new Blob([JSON.stringify(output,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');
