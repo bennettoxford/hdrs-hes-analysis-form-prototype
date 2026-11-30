@@ -1,25 +1,25 @@
 {
   "ae": {
-    "title": "Accident and Emergency", "short": "A&E", "since": "2007–08",
+    "title": "Accident and Emergency", "short": "A&E", "since": "2007-08",
     "guidance": "A bespoke tabulation groups selected characteristics together with numerical measures. Each request covers one output format. Detailed combinations can create large tables.",
     "groups": {
-      "Patient": [{"field":"Age on arrival (ARRIVALAGE)","groupings":["Quinary start age (5 year bands)","Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+]"]}, "Ethnic origin (ETHNOS)", "Sex of patient (SEX)"],
+      "Patient": [{"field":"Age on arrival (ARRIVALAGE)","groupings":["Quinary start age (5 year bands)","Standard start age (0-4, 5-14, 15-44, 45-64, 65-74, 75-84, 85+]"]}, "Ethnic origin (ETHNOS)", "Sex of patient (SEX)"],
       "Attendance and timing": ["Arrival mode (AEARRIVALMODE)", "Attendance category (AEATTENDCAT)", "Attendance disposal (AEATTENDDISP)", "Patient group (AEPATGROUP)", {"field":"Arrival date (ARRIVALDATE)","groupings":["Fiscal quarter of arrival","Fiscal month of arrival","Day of the week"]}, "Arrival time (ARRIVALTIME)", "Initial assessment time (INITTIME)", "Time seen for treatment (TRETTIME)", "Conclusion time (CONCLTIME)", "Departure time (DEPTIME)", "Duration to assessment (INITDUR)", "Duration to treatment (TRETDUR)", "Duration to conclusion (CONCLDUR)", "Duration to departure (DEPDUR)", "Source of referral (AEREFSOURCE)"],
-      "Clinical data": ["Primary A&E diagnosis – 2 character (DIAG2_N)", "Diagnosis schema (DIAGSCHEME)", "First A&E investigation – 2 character (INVEST_N)", "First A&E treatment – 2 character (TREAT2_N)"],
+      "Clinical data": ["Primary A&E diagnosis - 2 character (DIAG2_N)", "Diagnosis schema (DIAGSCHEME)", "First A&E investigation - 2 character (INVEST_N)", "First A&E treatment - 2 character (TREAT2_N)"],
       "Residence": ["2001 Census Output Area (OACODE6)", "County of residence (RESCTY)", "Current PCT of residence (RESPCT06)", "Region of residence (RESRO)", "Current Strategic HA of residence (RESTHA06)", "LA district of residence (RESLADST)"],
       "Treatment": ["Government Office region of treatment (GORTREAT)", "Health authority of treatment (HATREAT)", "PCT of treatment (PCTTREAT)", "Region of treatment (ROTREAT)", "Strategic HA of treatment (STHATRET)"],
-      "Organisation": ["Provider code – 3 character (PROCODE3)", "Provider code – 5 character (PROCODE5)", "Provider code treatment (PROCODET)", "Provider care trust of responsibility (PCTCODE06)", "PCT of GP practice (GPPRPCT)", "Provider type (PROTYPE)", "Strategic HA of GP practice (GPPRSTHA)"],
-      "Socio-economic": ["Lower Super Output Area – historic (LSOA01)", "Lower Super Output Area – current (LSOA11)", "Middle Super Output Area – historic (MSOA01)", "Middle Super Output Area – current (MSOA11)", "Rural / urban indicator (RURURB_IND)", "IMD Crime (IMD04C)", "IMD Education, Skills and Training (IMD04ED)", "IMD Health and Disability (IMD04HD)", "IMD Barriers to Housing and Service (IMD04HS)", "IMD Income (IMD04I)", "IMD Income Affecting Older People (IMD04IA)", "IMD Income Affecting Children (IMD04IC)", "IMD Living Environment (IMD04LE)", "IMD Overall Rank (IMD04RK)", "IMD Decile Group (IMD04_DECILE)"],
+      "Organisation": ["Provider code - 3 character (PROCODE3)", "Provider code - 5 character (PROCODE5)", "Provider code treatment (PROCODET)", "Provider care trust of responsibility (PCTCODE06)", "PCT of GP practice (GPPRPCT)", "Provider type (PROTYPE)", "Strategic HA of GP practice (GPPRSTHA)"],
+      "Socio-economic": ["Lower Super Output Area - historic (LSOA01)", "Lower Super Output Area - current (LSOA11)", "Middle Super Output Area - historic (MSOA01)", "Middle Super Output Area - current (MSOA11)", "Rural / urban indicator (RURURB_IND)", "IMD Crime (IMD04C)", "IMD Education, Skills and Training (IMD04ED)", "IMD Health and Disability (IMD04HD)", "IMD Barriers to Housing and Service (IMD04HS)", "IMD Income (IMD04I)", "IMD Income Affecting Older People (IMD04IA)", "IMD Income Affecting Children (IMD04IC)", "IMD Living Environment (IMD04LE)", "IMD Overall Rank (IMD04RK)", "IMD Decile Group (IMD04_DECILE)"],
       "Healthcare Resource Group": ["Trust derived HRG value (HRGNHS)"],
       "Practitioner data": ["Pseudonymised practice code (PGPPRAC)", "Pseudonymised registered GP code (PREGGMP)"]
     },
     "measures": ["Total attendances"]
   },
   "apc": {
-    "title": "Admitted Patient Care", "short": "APC", "since": "1989–90",
+    "title": "Admitted Patient Care", "short": "APC", "since": "1989-90",
     "guidance": "This product includes Maternity and Adult Critical Care. HES is episode based: an episode is care under one consultant; a spell is the period between admission and discharge. A person may have multiple spells in a year.",
     "groups": {
-      "Patient": [{"field":"Age at start of episode (STARTAGE)","groupings":["Quinary start age (5 year bands)","Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+]"]}, "Ethnic origin (ETHNOS)", "Sex of patient (SEX)"],
+      "Patient": [{"field":"Age at start of episode (STARTAGE)","groupings":["Quinary start age (5 year bands)","Standard start age (0-4, 5-14, 15-44, 45-64, 65-74, 75-84, 85+]"]}, "Ethnic origin (ETHNOS)", "Sex of patient (SEX)"],
       "Admission and discharge": [
         {"field":"Method of admission (ADMIMETH)","groupings":["Standard breakdown (elective, emergency, other)"]},
         {"field":"Method of discharge (DISMETH)","groupings":["Standard breakdown (live, dead)"]},
@@ -28,26 +28,26 @@
       ],
       "Clinical data": [
         "Main specialty (MAINSPEF)", "Treatment specialty (TRETSPEF)", "Patient classification (CLASSPAT)",
-        {"field":"Diagnosis (primary)","groupings":["Primary diagnosis – 3 character (DIAG_3_01)","Primary diagnosis – 4 character (DIAG_4_01)"]},
-        {"field":"External cause code","groupings":["External cause code – 3 characters (CAUSE3)","External cause code – 4 characters (CAUSE4)"]},
-        {"field":"Diagnosis (all)","groupings":["All diagnoses – 3 character (DIAG_3_NN)","All diagnoses – 4 character (DIAG_4_NN)"]},
-        {"field":"Procedure and intervention (main)","groupings":["Main operation – 3 character (OPERTN_3_01)","Main operation – 4 character (OPERTN_4_01)"]},
-        {"field":"Procedure and intervention (all)","groupings":["All operations – 3 character (OPERTN_3_NN)","All operations – 4 character (OPERTN_4_NN)"]}
+        {"field":"Diagnosis (primary)","groupings":["Primary diagnosis - 3 character (DIAG_3_01)","Primary diagnosis - 4 character (DIAG_4_01)"]},
+        {"field":"External cause code","groupings":["External cause code - 3 characters (CAUSE3)","External cause code - 4 characters (CAUSE4)"]},
+        {"field":"Diagnosis (all)","groupings":["All diagnoses - 3 character (DIAG_3_NN)","All diagnoses - 4 character (DIAG_4_NN)"]},
+        {"field":"Procedure and intervention (main)","groupings":["Main operation - 3 character (OPERTN_3_01)","Main operation - 4 character (OPERTN_4_01)"]},
+        {"field":"Procedure and intervention (all)","groupings":["All operations - 3 character (OPERTN_3_NN)","All operations - 4 character (OPERTN_4_NN)"]}
       ],
       "Healthcare Resource Groups": ["Latest available HRG code"],
-      "Geographical": ["Health authority of residence (RESHA)", "Health authority of treatment (HATREAT)", "PCT of residence – historic (RESPCT02)", "PCT of residence – current (RESPCT06)", "PCT area of treatment (PCTTREAT)", "Strategic HA of residence – historic (RESTHA02)", "Strategic HA of residence – current (RESTHA06)", "Strategic HA area of treatment (STHATRET)"],
-      "Organisation": ["Provider care trust of responsibility – historic (PCTCODE02)", "Provider care trust of responsibility – current (PCTCODE06)", "Provider code – 3 character (PROCODE3)", "Provider code – 5 character (PROCODE5)", "Site code (SITRET)"],
-      "Socio-economic": ["Lower Super Output Area – historic (LSOA01)", "Lower Super Output Area – current (LSOA11)", "Middle Super Output Area – historic (MSOA01)", "Middle Super Output Area – current (MSOA11)", "Rural / urban indicator (RURURB_IND)", "IMD Crime (IMD04C)", "IMD Education, Skills and Training (IMD04ED)", "IMD Health and Disability (IMD04HD)", "IMD Barriers to Housing and Service (IMD04HS)", "IMD Income (IMD04I)", "IMD Income Affecting Older People (IMD04IA)", "IMD Income Affecting Children (IMD04IC)", "IMD Living Environment (IMD04LE)", "IMD Overall Rank (IMD04RK)", "IMD Decile Group (IMD04_DECILE)"],
-      "Durations": ["Episode length (EPIDUR)", "Spell length (SPELLDUR) – discharge episodes", "Time waited – admission episodes"],
+      "Geographical": ["Health authority of residence (RESHA)", "Health authority of treatment (HATREAT)", "PCT of residence - historic (RESPCT02)", "PCT of residence - current (RESPCT06)", "PCT area of treatment (PCTTREAT)", "Strategic HA of residence - historic (RESTHA02)", "Strategic HA of residence - current (RESTHA06)", "Strategic HA area of treatment (STHATRET)"],
+      "Organisation": ["Provider care trust of responsibility - historic (PCTCODE02)", "Provider care trust of responsibility - current (PCTCODE06)", "Provider code - 3 character (PROCODE3)", "Provider code - 5 character (PROCODE5)", "Site code (SITRET)"],
+      "Socio-economic": ["Lower Super Output Area - historic (LSOA01)", "Lower Super Output Area - current (LSOA11)", "Middle Super Output Area - historic (MSOA01)", "Middle Super Output Area - current (MSOA11)", "Rural / urban indicator (RURURB_IND)", "IMD Crime (IMD04C)", "IMD Education, Skills and Training (IMD04ED)", "IMD Health and Disability (IMD04HD)", "IMD Barriers to Housing and Service (IMD04HS)", "IMD Income (IMD04I)", "IMD Income Affecting Older People (IMD04IA)", "IMD Income Affecting Children (IMD04IC)", "IMD Living Environment (IMD04LE)", "IMD Overall Rank (IMD04RK)", "IMD Decile Group (IMD04_DECILE)"],
+      "Durations": ["Episode length (EPIDUR)", "Spell length (SPELLDUR) - discharge episodes", "Time waited - admission episodes"],
       "Maternity": ["Labour / delivery onset method (DELONSET)", "Gestation length (GESTAT1)", "Birth weight (BIRWEIT1)", "Antenatal days of stay (ANETDUR)", "Postnatal stay in days (POSTDUR)", "Anaesthetic during labour / delivery (DELPREN)"]
     },
     "measures": ["Count of Finished Consultant Episodes (FCEs)", "Sum of episode duration (EPIDUR)", "Mean of episode duration (EPIDUR)", "Episode duration denominator (EPIDUR)", "Count of Finished Admission Episodes (FAEs)", "Sum of time waited (waiting list and booked cases)", "Mean time waited (waiting list and booked cases)", "Median time waited (waiting list and booked cases)", "Time waited denominator (waiting list and booked cases)", "Count of Finished Discharge Episodes (FDEs)", "Sum of spell duration (SPELLDUR)", "Mean spell duration (SPELLDUR)", "Median spell duration (SPELLDUR)", "Spell duration denominator (SPELLDUR)"]
   },
   "op": {
-    "title": "Outpatient", "short": "OP", "since": "2003–04",
+    "title": "Outpatient", "short": "OP", "since": "2003-04",
     "guidance": "A bespoke tabulation groups selected characteristics together with numerical measures. Each request covers one output format. Detailed combinations can create large tables.",
     "groups": {
-      "Patient": [{"field":"Age at start of episode (STARTAGE)","groupings":["Quinary start age (5 year bands)","Standard start age (0–4, 5–14, 15–44, 45–64, 65–74, 75–84, 85+]"]}, "Ethnic origin (ETHNOS)", "Sex of patient (SEX)"],
+      "Patient": [{"field":"Age at start of episode (STARTAGE)","groupings":["Quinary start age (5 year bands)","Standard start age (0-4, 5-14, 15-44, 45-64, 65-74, 75-84, 85+]"]}, "Ethnic origin (ETHNOS)", "Sex of patient (SEX)"],
       "Attendance and timing": [
         {"field":"Attendance type (ATENTYPE)","groupings":["Full attendance type breakdown","Standard attendance breakdown (attended, did not attend, hospital cancellation, patient cancellation)"]},
         {"field":"Attended (ATTENDED)","groupings":["Standard breakdown (live, dead)"]},
@@ -57,15 +57,15 @@
       ],
       "Clinical data": [
         "Main specialty (MAINSPEF)", "Treatment specialty (TRETSPEF)", "Patient classification (CLASSPAT)",
-        {"field":"Diagnosis (primary)","groupings":["Primary diagnosis – 3 character (DIAG_3_01)","Primary diagnosis – 4 character (DIAG_4_01)"]},
-        {"field":"Diagnosis (all)","groupings":["All diagnoses – 3 character (DIAG_3_NN)","All diagnoses – 4 character (DIAG_4_NN)"]},
-        {"field":"Procedure and intervention (main)","groupings":["Main operation – 3 character (OPERTN_3_01)"]},
-        {"field":"Procedure and intervention (all)","groupings":["All operations – 3 character (OPERTN_3_NN)"]}
+        {"field":"Diagnosis (primary)","groupings":["Primary diagnosis - 3 character (DIAG_3_01)","Primary diagnosis - 4 character (DIAG_4_01)"]},
+        {"field":"Diagnosis (all)","groupings":["All diagnoses - 3 character (DIAG_3_NN)","All diagnoses - 4 character (DIAG_4_NN)"]},
+        {"field":"Procedure and intervention (main)","groupings":["Main operation - 3 character (OPERTN_3_01)"]},
+        {"field":"Procedure and intervention (all)","groupings":["All operations - 3 character (OPERTN_3_NN)"]}
       ],
       "Healthcare Resource Groups": ["Trust derived HRG (HRGNHSVN)"],
-      "Geographical": ["Health authority of residence (RESHA)", "Health authority of treatment (HATREAT)", "PCT of residence – historic (RESPCT02)", "PCT of residence – current (RESPCT06)", "PCT area of treatment (PCTTREAT)", "Strategic HA of residence – historic (RESTHA02)", "Strategic HA of residence – current (RESTHA06)", "Strategic HA area of treatment (STHATRET)"],
-      "Organisation": ["Provider care trust of responsibility – historic (PCTCODE02)", "Provider care trust of responsibility – current (PCTCODE06)", "Provider code – 3 character (PROCODE3)", "Provider code – 5 character (PROCODE5)", "Provider code treatment (PROCODET)"],
-      "Socio-economic": ["Lower Super Output Area – historic (LSOA01)", "Lower Super Output Area – current (LSOA11)", "Middle Super Output Area – historic (MSOA01)", "Middle Super Output Area – current (MSOA11)", "Rural / urban indicator (RURURB_IND)", "IMD Crime (IMD04C)", "IMD Education, Skills and Training (IMD04ED)", "IMD Health and Disability (IMD04HD)", "IMD Barriers to Housing and Service (IMD04HS)", "IMD Income (IMD04I)", "IMD Income Affecting Older People (IMD04IA)", "IMD Income Affecting Children (IMD04IC)", "IMD Living Environment (IMD04LE)", "IMD Overall Rank (IMD04RK)", "IMD Decile Group (IMD04_DECILE)"],
+      "Geographical": ["Health authority of residence (RESHA)", "Health authority of treatment (HATREAT)", "PCT of residence - historic (RESPCT02)", "PCT of residence - current (RESPCT06)", "PCT area of treatment (PCTTREAT)", "Strategic HA of residence - historic (RESTHA02)", "Strategic HA of residence - current (RESTHA06)", "Strategic HA area of treatment (STHATRET)"],
+      "Organisation": ["Provider care trust of responsibility - historic (PCTCODE02)", "Provider care trust of responsibility - current (PCTCODE06)", "Provider code - 3 character (PROCODE3)", "Provider code - 5 character (PROCODE5)", "Provider code treatment (PROCODET)"],
+      "Socio-economic": ["Lower Super Output Area - historic (LSOA01)", "Lower Super Output Area - current (LSOA11)", "Middle Super Output Area - historic (MSOA01)", "Middle Super Output Area - current (MSOA11)", "Rural / urban indicator (RURURB_IND)", "IMD Crime (IMD04C)", "IMD Education, Skills and Training (IMD04ED)", "IMD Health and Disability (IMD04HD)", "IMD Barriers to Housing and Service (IMD04HS)", "IMD Income (IMD04I)", "IMD Income Affecting Older People (IMD04IA)", "IMD Income Affecting Children (IMD04IC)", "IMD Living Environment (IMD04LE)", "IMD Overall Rank (IMD04RK)", "IMD Decile Group (IMD04_DECILE)"],
       "Durations": ["Time waited (first attendances only)"]
     },
     "measures": ["Total attendances", "Total first attendances", "Time waited (days)", "Mean time waited", "Median time waited", "Time waited denominator", "Total subsequent attendances", "All appointments (attended and did not attend or cancellation)"]
