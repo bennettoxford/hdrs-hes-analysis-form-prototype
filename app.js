@@ -276,7 +276,7 @@ function generateEhrqlDefinition(application) {
     const data=application.datasets[key];
     return `artificial_hes_${catalog[key].table_id}_${tableYearCode(data)}`;
   }))];
-  imports.push(`from ehrql.tables.national_sde import ${uniqueTables.join(', ')}`);
+  imports.push(`from ehrql.tables.nationalsde import ${uniqueTables.join(', ')}`);
   return `${imports.join('\n')}\n\ndataset = create_dataset()\n\n${tableDefinitions.join('\n\n')}\n\ndataset.define_population(${populations.join(' | ')})\n\n${eventTables.join('\n\n')}\n`;
 }
 

@@ -264,8 +264,8 @@
             "Provider care trust of responsibility - historic (PCTCODE02)",
             "Provider care trust of responsibility - current (PCTCODE06)",
             "Provider code - 3 character (PROCODE3)",
-            "Provider code - 5 character (PROCODE5)",
-            "Site code (SITRET)"
+            "Provider code - 5 character (PROCODE)",
+            "Site code (siteret)"
          ],
          "Patient" : [
             {
